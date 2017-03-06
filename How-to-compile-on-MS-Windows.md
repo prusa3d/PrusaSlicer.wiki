@@ -4,7 +4,10 @@ One can compile the Perl interpreter and all the dependencies using the free Vis
 
 
 To make your life easier, we have prepared a binary Perl distribution with all the dependent modules pre-compiled.
+* 32 bit, release mode [wperl32-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl32-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64-5.24.0-2017-03-06.7z](https://dl.bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/wperl64-5.24.0-2017-03-06.7z)
+* 64 bit, release mode [wperl64d-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl64d-5.24.0-2017-03-06.7z)
+
 
 To compile Slic3r, you have to install [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/releasenotes/vs2013-community-vs), extract the above mentioned wperl archive into c:\ and open C:\wperl64\cmdline.lnk . You get a command line with a Perl interpreter, CPAN and CPANM preconfigured, wxWidgets installed.
 
