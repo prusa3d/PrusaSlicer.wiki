@@ -15,6 +15,7 @@ https://sourceforge.net/projects/boost
 * [boost_1_63_0-msvc-14.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-32.exe/download)
 * [boost_1_63_0-msvc-14.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-64.exe/download)
 
+[tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z)
 Slic3r in source code form could be run with Perl and its dependencies installed. It has been tested with CitrusPerl and StrawberryPerl.
 
 You need to get the source, install Perl, its dependencies to get Slic3r runs. The steps are outlined below.
