@@ -8,8 +8,9 @@ To make your life easier, we have prepared a binary Perl distribution with all t
 
 To compile Slic3r, you have to install [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/releasenotes/vs2013-community-vs), extract the above mentioned wperl archive into c:\ and open C:\wperl64\cmdline.lnk . You get a command line with a Perl interpreter, CPAN and CPANM preconfigured, wxWidgets installed.
 
-
-
+https://sourceforge.net/projects/boost
+* [boost_1_63_0-msvc-14.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-32.exe/download)
+* [boost_1_63_0-msvc-14.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-64.exe/download)
 
 Slic3r in source code form could be run with Perl and its dependencies installed. It has been tested with CitrusPerl and StrawberryPerl.
 
