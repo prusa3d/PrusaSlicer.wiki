@@ -1,17 +1,18 @@
 Following pieces are required to compile the Slic3r Prusa Edition from sources:
 * Perl distribution (http://strawberryperl.com/ or compiled from sources https://www.perl.org/)
 * boost library http://www.boost.org/
-* Intel Thread Building blocks https://www.threadingbuildingblocks.org/
-* A working C++ compiler (and possibly a debugger)
+* Intel Thread Building Blocks https://www.threadingbuildingblocks.org/
+* A working C++ compiler (minGW bundled with Strawberry Perl or Visual Studio Community 2013)
 
-The recommended way to compile Slic3r Prusa Edition on MS Windows is to use our pre-compiled Perl distribution with the
+The Slic3r Prusa Edition is configured to link boost and Intel Thread Building blocks statically on Windows by default.
 
-# Compile using a free Visual Studio 2013
+The recommended way to compile Slic3r Prusa Edition on MS Windows is to use the Visual Studio Community 2013 free compiler and debugger suite together with our pre-compiled Perl distribution, pre-compiled Intel Thread Building Blocks and the stock pre-compiled boost library. One can also compile Slic3r PE with the Strawberry Perl distribution and its bundled MinGW compiler suite, but the latest Strawberry Perl 64bit distributions have a flawed C++ exception handling and Slic3r runs around 10% percent faster when compiled with Visual Studio. Also the Visual Studio has a superb debugger, which will be important for those hoping to join the development.
+
+# Compile using a free Visual Studio Community 2013
 
 One can compile the Perl interpreter and all the dependencies using the free Visual Studio 2013, though there are many rough edges and obstacles along the way.
 
-
-To make your life easier, we have prepared a binary Perl distribution with all the dependent modules pre-compiled.
+To make your life easier, we have prepared a binary Perl distribution with all the dependent GUI and non-GUI modules pre-compiled.
 * 32 bit, release mode [wperl32-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl32-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64-5.24.0-2017-03-06.7z](https://dl.bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/wperl64-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64d-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl64d-5.24.0-2017-03-06.7z)
