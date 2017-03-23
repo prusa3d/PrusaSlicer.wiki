@@ -7,7 +7,11 @@ Following pieces are required to compile the Slic3r Prusa Edition from sources:
 
 The Slic3r Prusa Edition is configured to link boost and Intel Thread Building blocks statically on Windows by default as this produces a more compact code and the static linking makes the binary distribution easier.
 
-The recommended way to compile Slic3r Prusa Edition on MS Windows is to use the Visual Studio Community 2013 free compiler and debugger suite together with our pre-compiled Perl distribution, pre-compiled Intel Thread Building Blocks and the stock pre-compiled boost library. One can also compile Slic3r PE with the Strawberry Perl distribution and its bundled MinGW compiler suite, but the latest Strawberry Perl 64bit distributions have a flawed C++ exception handling [alexrj#3561](https://github.com/alexrj/Slic3r/issues/3561), and Slic3r runs around 10% percent faster when compiled with Visual Studio. Also the Visual Studio has a superb debugger, which will be important for those willing to join the development.
+The recommended way to compile Slic3r Prusa Edition on MS Windows is to use the Visual Studio Community 2013 free compiler and debugger suite together with our pre-compiled Perl distribution, pre-compiled Intel Thread Building Blocks and the stock pre-compiled boost library. 
+
+One can also compile Slic3r PE with the Strawberry Perl distribution and its bundled MinGW compiler suite, but the latest Strawberry Perl 64bit distributions have a flawed C++ exception handling [alexrj#3561](https://github.com/alexrj/Slic3r/issues/3561), and Slic3r runs around 10% percent faster when compiled with Visual Studio anyway. Also the Visual Studio has a superb debugger, which will be important for those willing to join the development.
+
+We don't recommend Citrus Perl as it is not maintained since April 2013.
 
 # Compile using a free Visual Studio Community 2013
 
@@ -39,50 +43,23 @@ perl Build.PL
 perl slic3r.pl
 ```
 
-# Installing a Perl for Windows
+# Compile using a Strawberry Perl
 
-You can choose between Citrus Perl or Strawberry Perl. Either will do. They include MinGW which faciliates installing additional Perl modules.
+Strawberry Perl comes with the MinGW packaged in an MSI installer or as rellocatable ZIP archives. The installer touches the environment variables such that it integrates itself into the Windows shell.
 
-Citrus Perl installs cleanly into a standalone folder and won't touch the Windows system in any ways. MinGW is downloaded separately (though automatically). At the time of writing, 3D preview won't work with Citrus Perl on 64-bit Windows because its MinGW lacks FreeGLUT.
+At the time of writing we recommend Strawberry Perl 5.18 as it currently avoids a [known bug](https://github.com/alexrj/Slic3r/issues/3561) in Slic3r on 64-bit systems, but the Slic3r Prusa Edition works around the bug, so the latest Strawberry Perl may be used as well.
 
-Strawberry Perl comes with the MinGW packaged in an MSI installer, and touch the environment variable such that integrates itself into the Windows shell. Side by side installation of different versions would be difficult if not impossible.
-
-At the time of writing we recommend Strawberry Perl 5.18 as it currently avoids a [known bug](https://github.com/alexrj/Slic3r/issues/3561) in Slic3r on 64-bit systems.
-
-## Strawberry Perl
-* Download a copy from http://strawberryperl.com/ Select version 5.18.
+* Download a copy from http://strawberryperl.com/
 * Install it, following the on screen instruction. Basically that means keep clicking Next.
 * Now your command prompt is loaded with Perl. You start the command prompt with...
   * In the Start Menu, `All Programs`, then `Accessories`, finally `Command Prompt`
   * Press `Win+R`, type `cmd`, then Enter.
   * For Vista/Windows 7: open the Start menu, type `cmd` in the search box, then Enter.
 
-Now continue with installing the dependencies section.
-
-## Citrus Perl
-* Download CitrusPerl **5.14** (preferred over 5.12) from http://www.citrusperl.com/download.html
-* Extract the zip to a folder. Choose a reasonable place, like `C:\dev\CitrusPerl`, as you won't be able to move it after the installation.
-* Run citrusutils.exe in `C:\dev\CitrusPerl\bin`
-* A window called citrusutils will be opened.
-  * Click the "Set GCC" button to set the GCC compiler.
-  * Select "Download the binary MinGW distribution used to build this Perl" and click Ok. It will now start downloading the compiler.
-  * Select the Folder where you would like to install the compiler and click Ok. (You could ask it to extract to C:\dev\CitrusPerl too)
-  * You can now close the citrusperl utilities.
-* Run `citrusterm.bat` in `C:\dev\CitrusPerl\bin` (it might be called `citrusterm32.bat` if you downloaded the 32-bit version), and you get a command prompt with Perl environment ready.
-* Then issue the following command:
-```
-cpan JSON App::cpanminus
-```
-
-You will need to open the `citrusterm` prompt every time you want to launch Slic3r, or run Perl for that matters.
-Now continue with the installing dependencies section.
-
-# Installing the dependencies
 ## Installing the Boost libraries
-# Slic3r is known to work with [Boost 1.59.0](https://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.7z/download). 1.61.0 changed things and thus the build instructions do not work for it. 
-Download them from the Boost website. The official binaries won't work since they're compiled for MSVC. Extract the sources to C:\dev\boost_1_59_0. Run the following instructions from the Perl command prompt 
+Download boost sources from http://www.boost.org/. The official binaries won't work since they're compiled for MSVC. Extract the sources to C:\dev\ and run the following instructions from the Perl command prompt 
 ````
-cd C:\dev\boost_1_59_0
+cd C:\dev\boost_XXX
 bootstrap.bat mingw
 b2 toolset=gcc link=static runtime-link=static variant=release
 ````
@@ -106,9 +83,8 @@ There are also several alternatives:
 
 ## Cloning the source
 Open a command prompt and move to the directory where you want to create a Slic3r working copy.
-Then issue this command: `git clone git://github.com/alexrj/Slic3r.git` or `git clone http://github.com/alexrj/Slic3r.git`
-It will create a `Slic3r` directory in the current position. Issue `git checkout stable` to switch to the stable branch (fewer changes).
-
+Then issue this command: `git clone git://github.com/prusa3d/Slic3r.git` or `git clone http://github.com/prusa3d/Slic3r.git`
+It will create a `Slic3r` directory in the current position.
 
 # Building Slic3r
 * First, verify your Perl command environment is working.  Start the prompt as stated above, then type `perl -v`.  You should get some meaningful message.  Check your perl installation if not.
@@ -125,7 +101,7 @@ If you got the dependencies installed, now you could fire up the Slic3r with sti
 perl slic3r.pl
 ```
 
-To start slic3r with a single click You should create a shortcut with a target that shows to the full path of the "wperl.exe" file and then the full path to Your "slicer.pl" file. For example, `C:\dev\CitrusPerl\bin\wperl.exe C:\Users\YourUsername\Documents\GitHub\Slic3r\slic3r.pl`
+To start slic3r with a single click You should create a shortcut with a target that shows to the full path of the "wperl.exe" file and then the full path to Your "slicer.pl" file. For example, `C:\strawberry\bin\wperl.exe C:\Users\YourUsername\Documents\GitHub\Slic3r\slic3r.pl`
 
 Happy Slicing!
 
