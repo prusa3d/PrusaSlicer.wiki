@@ -31,13 +31,13 @@ You will also need the pre-compiled Intel Thread Building Blocks. We have prepar
 To compile Slic3r Prusa Edition with all the above mentioned components installed, just open the command line by starting
 C:\wperlXX\cmdline.lnk, pull the sources from git, compile and enjoy.
 
-`
+```
 cd c:\local
 git clone git://github.com/prusa3d/Slic3r
 cd Slic3r
 perl Build.PL
 perl slic3r.pl
-`
+```
 
 # Installing a Perl for Windows
 
