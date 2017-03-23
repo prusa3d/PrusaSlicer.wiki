@@ -4,18 +4,22 @@ Following pieces are required to compile the Slic3r Prusa Edition from sources:
 * Intel Thread Building Blocks https://www.threadingbuildingblocks.org/
 * A working C++ compiler (minGW bundled with Strawberry Perl or Visual Studio Community 2013)
 
-The Slic3r Prusa Edition is configured to link boost and Intel Thread Building blocks statically on Windows by default.
+The Slic3r Prusa Edition is configured to link boost and Intel Thread Building blocks statically on Windows by default as this produces more compact code and makes the binary distribution easier.
 
-The recommended way to compile Slic3r Prusa Edition on MS Windows is to use the Visual Studio Community 2013 free compiler and debugger suite together with our pre-compiled Perl distribution, pre-compiled Intel Thread Building Blocks and the stock pre-compiled boost library. One can also compile Slic3r PE with the Strawberry Perl distribution and its bundled MinGW compiler suite, but the latest Strawberry Perl 64bit distributions have a flawed C++ exception handling and Slic3r runs around 10% percent faster when compiled with Visual Studio. Also the Visual Studio has a superb debugger, which will be important for those hoping to join the development.
+The recommended way to compile Slic3r Prusa Edition on MS Windows is to use the Visual Studio Community 2013 free compiler and debugger suite together with our pre-compiled Perl distribution, pre-compiled Intel Thread Building Blocks and the stock pre-compiled boost library. One can also compile Slic3r PE with the Strawberry Perl distribution and its bundled MinGW compiler suite, but the latest Strawberry Perl 64bit distributions have a flawed C++ exception handling and Slic3r runs around 10% percent faster when compiled with Visual Studio. Also the Visual Studio has a superb debugger, which will be important for those willing to join the development.
 
 # Compile using a free Visual Studio Community 2013
 
-One can compile the Perl interpreter and all the dependencies using the free Visual Studio 2013, though there are many rough edges and obstacles along the way.
+One may compile the Perl interpreter and all the dependencies using the free Visual Studio Community 2013, though there are many rough edges and obstacles along the way.
 
-To make your life easier, we have prepared a binary Perl distribution with all the dependent GUI and non-GUI modules pre-compiled.
+To make your life easier, we have prepared a binary Perl distribution with all the dependent GUI and non-GUI modules pre-compiled. Just unpack one of the wperl zips into c:\
 * 32 bit, release mode [wperl32-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl32-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64-5.24.0-2017-03-06.7z](https://dl.bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/wperl64-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64d-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl64d-5.24.0-2017-03-06.7z)
+
+
+[tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z)
+Slic3r in source code form could be run with Perl and its dependencies installed. It has been tested with CitrusPerl and StrawberryPerl.
 
 
 To compile Slic3r, you have to install [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/releasenotes/vs2013-community-vs), extract the above mentioned wperl archive into c:\ and open C:\wperl64\cmdline.lnk . You get a command line with a Perl interpreter, CPAN and CPANM preconfigured, wxWidgets installed.
@@ -24,8 +28,6 @@ https://sourceforge.net/projects/boost
 * [boost_1_63_0-msvc-12.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-32.exe/download)
 * [boost_1_63_0-msvc-12.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-64.exe/download)
 
-[tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z)
-Slic3r in source code form could be run with Perl and its dependencies installed. It has been tested with CitrusPerl and StrawberryPerl.
 
 You need to get the source, install Perl, its dependencies to get Slic3r runs. The steps are outlined below.
 
