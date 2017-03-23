@@ -26,7 +26,7 @@ It is recommended to get the pre-compiled boost library. Start the self-extracti
 * [boost_1_63_0-msvc-12.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-32.exe/download)
 * [boost_1_63_0-msvc-12.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-64.exe/download)
 
-You will also need the pre-compiled Intel Thread Building Blocks. We have prepared a binary distribution pre-compiled for static linking. Get it here [tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z).
+You will also need the pre-compiled Intel Thread Building Blocks. We have prepared a binary distribution pre-compiled for static linking. Get it here [tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z) and extract it to c:\local as well.
 
 To compile Slic3r Prusa Edition with all the above mentioned components installed, just open the command line by starting
 C:\wperlXX\cmdline.lnk, pull the sources from git, compile and enjoy.
