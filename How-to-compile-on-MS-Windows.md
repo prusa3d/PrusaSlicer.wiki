@@ -1,3 +1,11 @@
+Following pieces are required to compile the Slic3r Prusa Edition from sources:
+* Perl distribution
+* boost library http://www.boost.org/
+* Intel Thread Building blocks https://www.threadingbuildingblocks.org/
+* A working C++ compiler (and possibly a debugger)
+
+The recommended way to compile Slic3r Prusa Edition on MS Windows is to use our pre-compiled Perl distribution with the
+
 # Compile using a free Visual Studio 2013
 
 One can compile the Perl interpreter and all the dependencies using the free Visual Studio 2013, though there are many rough edges and obstacles along the way.
