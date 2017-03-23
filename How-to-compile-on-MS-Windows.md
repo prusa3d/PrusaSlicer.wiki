@@ -1,5 +1,5 @@
 Following pieces are required to compile the Slic3r Prusa Edition from sources:
-* Perl distribution
+* Perl distribution (http://strawberryperl.com/ or compiled from sources https://www.perl.org/)
 * boost library http://www.boost.org/
 * Intel Thread Building blocks https://www.threadingbuildingblocks.org/
 * A working C++ compiler (and possibly a debugger)
