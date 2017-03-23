@@ -5,7 +5,7 @@ Following pieces are required to compile the Slic3r Prusa Edition from sources:
 * Intel Thread Building Blocks https://www.threadingbuildingblocks.org/
 * A working C++ compiler (minGW bundled with Strawberry Perl or Visual Studio Community 2013)
 
-The Slic3r Prusa Edition is configured to link boost and Intel Thread Building blocks statically on Windows by default as this produces more compact code and makes the binary distribution easier.
+The Slic3r Prusa Edition is configured to link boost and Intel Thread Building blocks statically on Windows by default as this produces a more compact code and the static linking makes the binary distribution easier.
 
 The recommended way to compile Slic3r Prusa Edition on MS Windows is to use the Visual Studio Community 2013 free compiler and debugger suite together with our pre-compiled Perl distribution, pre-compiled Intel Thread Building Blocks and the stock pre-compiled boost library. One can also compile Slic3r PE with the Strawberry Perl distribution and its bundled MinGW compiler suite, but the latest Strawberry Perl 64bit distributions have a flawed C++ exception handling and Slic3r runs around 10% percent faster when compiled with Visual Studio. Also the Visual Studio has a superb debugger, which will be important for those willing to join the development.
 
@@ -18,11 +18,11 @@ To make your life easier, we have prepared a binary Perl distribution with all t
 * 64 bit, release mode [wperl64-5.24.0-2017-03-06.7z](https://dl.bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/wperl64-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64d-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl64d-5.24.0-2017-03-06.7z)
 
-You can then start C:\wperlXX\cmdline.lnk to get a Windows command line with a Perl interpreter, CPAN and CPANM preconfigured with the wxWidgets installed.
+You can then start C:\wperlXX\cmdline.lnk to get a Windows command line with a Perl interpreter, CPAN and CPANM preconfigured, and with the wxWidgets installed.
 
 To compile Slic3r, you will have to install [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/releasenotes/vs2013-community-vs), Intel Thread Building Blocks and boost libraries.
 
-You may get the pre-compiled boost library. Start the self-extracting archive and let it extract to the default location, which is c:\local
+It is recommended to get the pre-compiled boost library. Start the self-extracting archive and let it extract to the default location, which is c:\local
 * [boost_1_63_0-msvc-12.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-32.exe/download)
 * [boost_1_63_0-msvc-12.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-64.exe/download)
 
