@@ -1,4 +1,5 @@
 Following pieces are required to compile the Slic3r Prusa Edition from sources:
+* git for pulling the sources from the repository (https://git-scm.com/download/win)
 * Perl distribution (http://strawberryperl.com/ or compiled from sources https://www.perl.org/)
 * boost library http://www.boost.org/
 * Intel Thread Building Blocks https://www.threadingbuildingblocks.org/
@@ -17,19 +18,26 @@ To make your life easier, we have prepared a binary Perl distribution with all t
 * 64 bit, release mode [wperl64-5.24.0-2017-03-06.7z](https://dl.bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/wperl64-5.24.0-2017-03-06.7z)
 * 64 bit, release mode [wperl64d-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl64d-5.24.0-2017-03-06.7z)
 
+You can then start C:\wperlXX\cmdline.lnk to get a Windows command line with a Perl interpreter, CPAN and CPANM preconfigured with the wxWidgets installed.
 
-[tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z)
-Slic3r in source code form could be run with Perl and its dependencies installed. It has been tested with CitrusPerl and StrawberryPerl.
+To compile Slic3r, you will have to install [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/releasenotes/vs2013-community-vs), Intel Thread Building Blocks and boost libraries.
 
-
-To compile Slic3r, you have to install [Visual Studio Community 2013](https://www.visualstudio.com/en-us/news/releasenotes/vs2013-community-vs), extract the above mentioned wperl archive into c:\ and open C:\wperl64\cmdline.lnk . You get a command line with a Perl interpreter, CPAN and CPANM preconfigured, wxWidgets installed.
-
-https://sourceforge.net/projects/boost
+You may get the pre-compiled boost library. Start the self-extracting archive and let it extract to the default location, which is c:\local
 * [boost_1_63_0-msvc-12.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-32.exe/download)
 * [boost_1_63_0-msvc-12.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-64.exe/download)
 
+You will also need the pre-compiled Intel Thread Building Blocks. We have prepared a binary distribution pre-compiled for static linking. Get it here [tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z).
 
-You need to get the source, install Perl, its dependencies to get Slic3r runs. The steps are outlined below.
+To compile Slic3r Prusa Edition with all the above mentioned components installed, just open the command line by starting
+C:\wperlXX\cmdline.lnk, pull the sources from git, compile and enjoy.
+
+`
+cd c:\local
+git clone git://github.com/prusa3d/Slic3r
+cd Slic3r
+perl Build.PL
+perl slic3r.pl
+`
 
 # Installing a Perl for Windows
 
