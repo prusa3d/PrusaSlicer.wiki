@@ -35,7 +35,8 @@ You will also need the pre-compiled Intel Thread Building Blocks. We have prepar
 To compile Slic3r Prusa Edition with all the above mentioned components installed, just open the command line by starting
 C:\wperlXX\cmdline.lnk, pull the sources from git, compile and enjoy.
 
-Attention! Please make sure that there is neither another Perl nor a mingw compiler installed in your system path. If you installed a Strawberry Perl installer, than this is certainly your case. In that case you need to open the System settings and remove the Strawberry & mingw paths from the system wide PATH variable, and then to restart the command window. You may validate the PATH settings by an `echo %PATH%` command.
+Attention! Please make sure that there is neither another Perl nor a mingw compiler installed in your system path. If you installed a Strawberry Perl installer, than this is certainly your case. In that case you need to open the System settings and remove the Strawberry & mingw paths from the system wide PATH variable, and then restart the command window. You may view the PATH settings by an `echo %PATH%` command.
+
 
 ```
 cd c:\local
