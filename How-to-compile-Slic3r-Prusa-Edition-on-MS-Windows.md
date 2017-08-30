@@ -30,7 +30,7 @@ It is recommended to get the pre-compiled boost library. Start the self-extracti
 * [boost_1_63_0-msvc-12.0-32.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-32.exe/download)
 * [boost_1_63_0-msvc-12.0-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-12.0-64.exe/download)
 
-You will also need the pre-compiled Intel Thread Building Blocks. We have prepared a binary distribution pre-compiled for static linking. Get it here [tbb-2017_U5.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=tbb-2017_U5.7z) and extract it to c:\local as well.
+You will also need the pre-compiled Intel Thread Building Blocks. We have prepared a binary distribution pre-compiled for static linking. Get it here [TBB_2017_Update_3_for_CMake.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=TBB_2017_Update_3_for_CMake.7z) and extract it to c:\local as well.
 
 To compile Slic3r Prusa Edition with all the above mentioned components installed, just open the command line by starting
 C:\wperlXX\cmdline.lnk, pull the sources from git, compile and enjoy.
@@ -43,10 +43,21 @@ cd c:\local
 git clone git://github.com/prusa3d/Slic3r
 cd Slic3r
 perl Build.PL
+perl Build.PL --gui
+mkdir build
+cd build
+cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release
+nmake
+ctest --verbose
+cd ..
 perl slic3r.pl
 ```
 
+For parallel compilation, the make replacement [Ninja](https://ninja-build.org/) is recommended.
+
 # Compile using a Strawberry Perl
+
+COMPILATION ON STRAWBERRY PERL IS CURRENTLY NOT TESTED. REPORTS ARE WELCOME.
 
 Strawberry Perl comes with the MinGW packaged in an MSI installer or as rellocatable ZIP archives. The installer touches the environment variables such that it integrates itself into the Windows shell.
 
