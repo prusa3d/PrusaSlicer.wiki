@@ -15,7 +15,7 @@ We don't recommend Citrus Perl as it is not maintained since April 2013.
 
 # Compile using a free Visual Studio Community 2013
 
-One may compile the Perl interpreter and all the dependencies using the free Visual Studio Community 2013, though there are many rough edges and obstacles along the way.
+One may compile the Perl interpreter and all the dependencies using the free [Visual Studio Community 2013](https://www.visualstudio.com/vs/older-downloads/), though there are many rough edges and obstacles along the way.
 
 To make your life easier, we have prepared a binary Perl distribution with all the dependent GUI and non-GUI modules pre-compiled. Just unpack one of the wperl zips into c:\
 * 32 bit, release mode [wperl32-5.24.0-2017-03-06.7z](https://bintray.com/bubnikv/wxPerl-for-Slic3r-with-VisualStudio/download_file?file_path=wperl32-5.24.0-2017-03-06.7z)
