@@ -1,0 +1,47 @@
+# Simplified documentation of the Macro Language of Slic3r PE
+_**Note**: This language is only available in Slic3r PE and is **not** compatible with Slic3r conditional expressions._
+
+_**Note 2**: This is not the official documentation of the Slic3r PE macro language. It has been derived from the source and by trial and error. It might not be accurate._
+
+## Allowed constructs
+
+Slic3r PE allows two types of macro constructs in the custom GCode sections:
+1. Conditional evaluation:
+
+`{if <condition_1>}<GCode_condition_1>[{elsif <condition_2>}<GCode_condition_2>][{else}<GCode_else>]{endif}`
+
+2. Expression evaluation:
+
+`{<expression>}`
+
+Inside either construct, Slic3r configuration variables can be accessed by their names (e.g. `layer_z`) and elements of vector variables can be accessed by using square braces (e.g. `temperature[0]` refers to the temperature of the first extruder).
+
+Strings are identified by double quotes `"string"` and regular expressions by slashes `/regex/`.
+
+## Allowed operators
+
+The following operators are allowed:
+1. Comparison (`<, >, ==, !=, <>, <=, >=`). Example: `{if layer_height == 0.2};Do something{endif}`
+1. Boolean logic (`and, or, not`, or, equivalently, `&&, ||, !`). Example `{if layer_height > 0.1 and first_layer_temperature[0] > 220};Do something{endif}`
+1. Arithmetics (`+, -, *, /`). Example: `M104 S{first_layer_temperature[0]*2/3}` (Note that first_layer_temperature is a vector)
+1. Ternary operator (`<condition>? <cond_true>:<cond_false>`). This seems to need to be enclosed in parentheses to work. Example: `M104 S{(first_layer_temperature[0]>220 ? 230 : 200)}`. This expression sets the extruder temperature to either 230 or 200 depending on whether the first layer needs to be above 220°.
+1. Regular expression matching (`=~ (matching), !~ (not matching)`). Regular expressions are enclosed in slashes `/`. Example: `{if printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/};Printer is Prusa{endif}`
+
+## Useful variables
+
+All the variables available as Slic3r placeholders can be used (see a [list of placeholders](http://mauk.cc/mediawiki/index.php/Slic3r_placeholders))
+
+### Scalar variables
+These values are scalar and can be directly referenced.
+
+* printer_notes (string)
+* layer_z (only available in layer change GCode)
+* layer_num (only available in layer change GCode)
+
+### Vector (array variables)
+These variables are arrays and need to be accessed.
+
+* temperature
+* first_layer_temperature
+* bed_temperature (note that this is a vector, even though only one value makes sense: bed_temperature[0])
+* first_layer_bed_temperature (same as above!)
