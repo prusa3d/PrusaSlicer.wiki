@@ -136,7 +136,7 @@ perl Build.PL
 
 # Feedback
 
-* In order to build the C++ library with cmake I had to use the following command line
+* 2/2018 - In order to build the C++ library with cmake I had to use the following command line. This woulda ppear to indicate an issue with the cmake scripts. This lead to a successful build using msvc 12.0.
 ```
 cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -DTBB_LIBRARIES=C:\local\tbb\lib\intel64\vc12\tbb_static.lib -DTBB_LIBRARIES_RELEASE=C:\local\tbb\lib\intel64\vc12\tbb_static.lib -DBoost_LIBRARY_DIRS=C:\local\boost_1_63_0\lib64-msvc-12.0 -DTBB_INCLUDE_DIRS=C:\local\tbb\include
 ```
