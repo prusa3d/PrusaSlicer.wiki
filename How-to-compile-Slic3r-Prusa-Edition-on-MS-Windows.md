@@ -134,3 +134,9 @@ perl Build.PL
 
   You have to Shift-Right-click on the C: drive and click "Open Command Window Here" from the drop down list. Then in the command window type "mkdir .cpanm". You can close the command window and continue the install.
 
+# Feedback
+
+* In order to build the C++ library with cmake I had to use the following command line
+```
+cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -DTBB_LIBRARIES=C:\local\tbb\lib\intel64\vc12\tbb_static.lib -DTBB_LIBRARIES_RELEASE=C:\local\tbb\lib\intel64\vc12\tbb_static.lib -DBoost_LIBRARY_DIRS=C:\local\boost_1_63_0\lib64-msvc-12.0 -DTBB_INCLUDE_DIRS=C:\local\tbb\include
+```
