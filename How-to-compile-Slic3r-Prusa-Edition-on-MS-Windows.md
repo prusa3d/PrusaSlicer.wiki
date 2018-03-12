@@ -1,3 +1,11 @@
+&nbsp;
+
+### Note: This wiki page is out of date. Please have a look at the [new how-to](https://github.com/prusa3d/Slic3r/blob/master/doc/How%20to%20build%20-%20Windows.md) that is now part of the source tree in the `doc` subdirectory.
+
+&nbsp;
+
+---
+
 Following pieces are required to compile the Slic3r Prusa Edition from sources:
 * git for pulling the sources from the repository (https://git-scm.com/download/win)
 * Perl distribution (http://strawberryperl.com/ or compiled from sources https://www.perl.org/, or our binary distribution)
