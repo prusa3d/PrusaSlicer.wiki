@@ -18,17 +18,17 @@ This system ensures that we don't overwrite user's settings when there is an upd
 Slic3r GUI now displays accurately which settings are inherited and which are modified.
 A setting derived from a System preset is represeted by green label and a locked lock icon:
 
-![a system setting](https://raw.githubusercontent.com/prusa3d/Slic3r/updating/doc/updating/setting_sys.png)
+![a system setting](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/setting_sys.png)
 
 A settings modified in a User preset has an open lock icon:
 
-![a user setting](https://raw.githubusercontent.com/prusa3d/Slic3r/updating/doc/updating/setting_user.png)
+![a user setting](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/setting_user.png)
 
 Clickign the open lock icon restored the system setting.
 
 Additionaly, any setting that is modified but not yet saved onto disk is represented by orange label and a back-arrow:
 
-![a modified setting](https://raw.githubusercontent.com/prusa3d/Slic3r/updating/doc/updating/setting_mod.png)
+![a modified setting](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/setting_mod.png)
 
 Clicking the back-arrow restores the value that was previously saved in this Preset.
 
@@ -38,7 +38,7 @@ Configuration snapshots can now be taken via the _Configuration_ menu.
 A snapshot contains complete configuration from the point when the snapshot was taken.
 Users may move back and forth between snapshots at will using a dialog:
 
-![snapshots dialog](https://raw.githubusercontent.com/prusa3d/Slic3r/updating/doc/updating/snapshots_dialog.png)
+![snapshots dialog](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/snapshots_dialog.png)
 
 
 # Updating from the internet
