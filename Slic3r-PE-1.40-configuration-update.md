@@ -1,4 +1,3 @@
-# Slic3r PE 1.40 configuration update
 
 Slic3r PE 1.40.0 comes with a major re-work of the way configuration presets work.
 There are three new features:
