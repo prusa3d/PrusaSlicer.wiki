@@ -62,7 +62,7 @@ One may use the "Before layer change" custom G-code to slowly decrease hot end t
 ```
 
 The same result may be achieved by a shorter if/else/endif expression together with linear interpolation:
-`M104 S{if layer_z < 10}265{elsif layer_z > 45}240{else}265+(240-265)*(layer_z-10.0)/(45-10){endif}`
+```M104 S{if layer_z < 10}265{elsif layer_z > 45}240{else}265+(240-265)*(layer_z-10.0)/(45-10){endif}```
 
 Or one may use the ternary operator:
-`M104 S{(layer_z < 10) ? 265 : (layer_z > 45) ? 240 : 265+(240-265)*(layer_z-10.0)/(45-10)}`
+```M104 S{(layer_z < 10) ? 265 : (layer_z > 45) ? 240 : 265+(240-265)*(layer_z-10.0)/(45-10)}```
