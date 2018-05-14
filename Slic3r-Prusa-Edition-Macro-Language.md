@@ -45,3 +45,24 @@ These variables are arrays and need to be accessed.
 * first_layer_temperature
 * bed_temperature (note that this is a vector, even though only one value makes sense: bed_temperature[0])
 * first_layer_bed_temperature (same as above!)
+
+## Examples
+
+### Continuous decrease of nozzle temperature
+
+One may use the "Before layer change" custom G-code to slowly decrease hot end temperatures. First, one may use the if/elsif/else expression:
+```
+{if layer_z < 10}M104 S265
+{elsif layer_z <17}M104 S260
+{elsif layer_z < 24}M104 S255
+{elsif layer_z < 31}M104 S250
+{elsif layer_z < 38}M104 S245
+{elsif layer_z < 45}M104 S240
+{endif}
+```
+
+The same result may be achieved by a shorter if/else/endif expression together with linear interpolation:
+`M104 S{if layer_z < 10}265{elsif layer_z > 45}240{else}265+(240-265)*(layer_z-10.0)/(45-10){endif}`
+
+Or one may use the ternary operator:
+`M104 S{(layer_z < 10) ? 265 : (layer_z > 45) ? 240 : 265+(240-265)*(layer_z-10.0)/(45-10)}`
