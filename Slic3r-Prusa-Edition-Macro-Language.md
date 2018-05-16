@@ -27,6 +27,10 @@ The following operators are allowed:
 1. Ternary operator (`<condition>? <cond_true>:<cond_false>`). This seems to need to be enclosed in parentheses to work. Example: `M104 S{(first_layer_temperature[0]>220 ? 230 : 200)}`. This expression sets the extruder temperature to either 230 or 200 depending on whether the first layer needs to be above 220°.
 1. Regular expression matching (`=~ (matching), !~ (not matching)`). Regular expressions are enclosed in slashes `/`. Example: `{if printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/};Printer is Prusa{endif}`
 
+## Allowed functions
+
+1. min(a, b), max(a, b)
+
 ## Useful variables
 
 All the variables available as Slic3r placeholders can be used (see a [list of placeholders](http://mauk.cc/mediawiki/index.php/Slic3r_placeholders))
