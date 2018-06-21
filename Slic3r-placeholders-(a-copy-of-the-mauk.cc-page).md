@@ -1,34 +1,34 @@
-Slic3r placeholders
+# **Slic3r placeholders**
 
 On this page you can find a list of Slic3r placeholders or variables that can be used in the custom gcode settings
 
 You can use multiple placeholders at a time:
 
-M109 T[next_extruder] S[first_layer_temperature_[next_extruder]] would generate something like M109 T1 S190
+`M109 T[next_extruder] S[first_layer_temperature_[next_extruder]]` would generate something like `M109 T1 S190`
 
 note that the values from the Slic3r GUI are used and not values your firmware will expect.
 
 
-Usefull place holders
+## **Usefull place holders**
 
 bed_temperature
 
- M140 S[bed_temperature]
+ `M140 S[bed_temperature]`
 
 note: It will always take the value of the filament loaded in extruder_0
 
 
 current_extruder
 
- M104 S[first_layer_temperature_[current_extruder]]
+` M104 S[first_layer_temperature_[current_extruder]]`
 
 note: this will not work in start gcode as the [current_extruder] placeholder is filled with the number of the last used extruder, which is nothing at startup and random at any other slicing job
 
 
 first_layer_temperature
 
- M104 S[first_layer_temperature_0]
- M104 S[first_layer_temperature_[next_extruder]]
+ `M104 S[first_layer_temperature_0]`
+` M104 S[first_layer_temperature_[next_extruder]]`
 
 
 first_layer_bed_temperature
@@ -40,34 +40,34 @@ note: It will always take the value of the filament loaded in extruder_0
 
 layer_num
 
- M117 printing layer [layer_num]
+` M117 printing layer [layer_num]`
 
 
 layer_z
 
-M117 printing layer [layer_num] at [layer_z]mm
+`M117 printing layer [layer_num] at [layer_z]mm`
 
 
 next_extruder
 
- M104 S[first_layer_temperature_[next_extruder]]
+` M104 S[first_layer_temperature_[next_extruder]]`
 
 note: this only works in tool change gcode
 
 
 previous_extruder
 
- M104 S[first_layer_temperature_[previous_extruder]]
+` M104 S[first_layer_temperature_[previous_extruder]]`
 
 note: this only works in tool change gcode
 
 
 temperature
 
- M109 S[temperature_0]
- M109 S[temperature_[previous_extruder]]
+ `M109 S[temperature_0]`
+ `M109 S[temperature_[previous_extruder]]`
 
-Less usefull place holders
+## **Less usefull place holders**
 
 avoid_crossing_perimeters
 
@@ -79,7 +79,7 @@ bridge_acceleration
 
 bridge_fan_speed
 
- M106 S[bridge_fan_speed] -> This will put in the actual value (0-100) that was filled in, and not 0-255 .
+` M106 S[bridge_fan_speed]` -> This will put in the actual value (0-100) that was filled in, and not 0-255 .
 
 bridge_flow_ratio
 
@@ -175,7 +175,7 @@ layer_height
 
 max_fan_speed
 
- M106 S[max_fan_speed] -> This will put in the actual value (0-100) that was filled in, and not 0-255
+` M106 S[max_fan_speed]` -> This will put in the actual value (0-100) that was filled in, and not 0-255
 
 max_print_speed
 
@@ -183,7 +183,7 @@ max_volumetric_speed
 
 min_fan_speed
 
- M106 S[min_fan_speed] -> This will put in the actual value (0-100) that was filled in, and not 0-255
+ `M106 S[min_fan_speed]` -> This will put in the actual value (0-100) that was filled in, and not 0-255
 
 min_print_speed
 
@@ -215,7 +215,7 @@ perimeters
 
 perimeter_speed
 
- G1 F[perimeter_speed]  -> This will put in the actual value (mm/sec) that was filled in, and not mm/min
+` G1 F[perimeter_speed]`  -> This will put in the actual value (mm/sec) that was filled in, and not mm/min
 
 post_process
 
