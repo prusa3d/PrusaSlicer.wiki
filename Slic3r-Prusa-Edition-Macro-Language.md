@@ -15,6 +15,7 @@ Slic3r PE allows two types of macro constructs in the custom GCode sections:
 `{<expression>}`
 
 Inside either construct, Slic3r configuration variables can be accessed by their names (e.g. `layer_z`) and elements of vector variables can be accessed by using square braces (e.g. `temperature[0]` refers to the temperature of the first extruder).
+Multidimensional vectors can currently be only accessed as a simple vector variables resulting in a string value (e.g. if the extruder_offset placeholder holds a value of 0x0,nx0 it can only be accessed as extruder_variable[1] resulting in [n,0] string value -- can be posted in g-code but can not be used in arithmetic operations).
 
 Strings are identified by double quotes `"string"` and regular expressions by slashes `/regex/`.
 
@@ -49,6 +50,12 @@ These variables are arrays and need to be accessed.
 * first_layer_temperature
 * bed_temperature (note that this is a vector, even though only one value makes sense: bed_temperature[0])
 * first_layer_bed_temperature (same as above!)
+
+### Multidimensional vector
+This variables can only be accessed as simple vectors and can not be used in arithmetic expressions.
+
+* extruder_offset
+* bed_shape
 
 ## Examples
 
