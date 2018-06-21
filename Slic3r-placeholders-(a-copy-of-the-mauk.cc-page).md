@@ -33,7 +33,7 @@ first_layer_temperature
 
 first_layer_bed_temperature
 
- M140 S[first_layer_bed_temperature]
+` M140 S[first_layer_bed_temperature]`
 
 note: It will always take the value of the filament loaded in extruder_0
 
