@@ -13,20 +13,20 @@ There are three new features:
 
 A derived User preset keeps track of wich settings are inherited from the parent System preset and which are modified by the user. When a system preset is updated (either via installation of a new Slic3r or automatically from the internet), in a User preset the settings that are modified by the user will stay that way, while the ones that are inherited reflect the updated System preset.
 
-This system ensures that we don't overwrite user's settings when there is an update to the built in presets.
+This system ensures that we don't overwrite the user's settings when there is an update to the built-in presets.
 
-Slic3r GUI now displays accurately which settings are inherited and which are modified.
-A setting derived from a System preset is represeted by green label and a locked lock icon:
+Slic3r GUI now accurately displays which settings are inherited and which are modified.
+A setting derived from a System preset is represented by a green label and a locked lock icon:
 
 ![a system setting](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/setting_sys.png)
 
-A settings modified in a User preset has an open lock icon:
+A setting modified in a User preset has an open lock icon:
 
 ![a user setting](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/setting_user.png)
 
-Clickign the open lock icon restored the system setting.
+Clicking the open lock icon restores the system setting.
 
-Additionaly, any setting that is modified but not yet saved onto disk is represented by orange label and a back-arrow:
+Additionally, any setting that is modified but not yet saved onto disk is represented by an orange label and a back-arrow:
 
 ![a modified setting](https://raw.githubusercontent.com/prusa3d/Slic3r/285ded8bbbb2be86d1be57cff948f56597672aa6/doc/updating/setting_mod.png)
 
@@ -46,6 +46,5 @@ Users may move back and forth between snapshots at will using a dialog:
 Slic3r PE 1.40.0 checks for updates of the built-in System presets and downloads them.
 The first-time configuration assistant will ask you if you want to enable this feature - it is **not** mandatory.
 
-Updates are checked for and downloaded in the background. If there's is an update, Slic3r will prompt about it 
-next time it is launched, never during normal program operation. An update may be either accepted or refused.
+Updates are checked for and downloaded in the background. If there is an update, Slic3r will prompt about it the next time it is launched, never during normal program operation. An update may be either accepted or refused.
 Before any update is applied a configuration snapshot (as described above) is taken.
