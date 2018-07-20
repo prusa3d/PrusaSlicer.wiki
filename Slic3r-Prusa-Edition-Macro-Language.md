@@ -53,7 +53,7 @@ These variables are arrays and need to be accessed.
 * first_layer_bed_temperature (same as above!)
 
 ### Multidimensional vector
-This variables can only be accessed as simple vectors and can not be used in arithmetic expressions.
+These variables can only be accessed as simple vectors and can not be used in arithmetic expressions.
 
 * extruder_offset
 * bed_shape
