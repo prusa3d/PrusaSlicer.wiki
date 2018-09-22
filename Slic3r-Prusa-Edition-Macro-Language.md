@@ -80,3 +80,13 @@ The same result may be achieved by a shorter if/else/endif expression together w
 Or one may use the ternary operator:
 
 ```M104 S{(layer_z < 10) ? 265 : (layer_z > 45) ? 240 : 265+(240-265)*(layer_z-10.0)/(45-10)}```
+
+### Faster heat up with weak bed heaters before print
+
+If you have a bed that takes a very long time to get up to temperature you can shave off a little bit of waiting time by using "Start G-code" to heat up the bed to the destination temperature minus 5 degrees and then starting to warm up the hot end while the bed continues to heat to the target value:
+
+```
+M190 S{first_layer_bed_temperature[0] - 5}  ; wait for bed temperature - 5
+M140 S[first_layer_bed_temperature]         ; continue bed heating using legacy [<variable>] syntax
+M109 S[first_layer_temperature]             ; wait for nozzle temperature
+```
