@@ -1,6 +1,6 @@
 &nbsp;
 
-### Note: This wiki page is out of date. Please have a look at the [new how-to](https://github.com/prusa3d/Slic3r/blob/master/doc/How%20to%20build%20-%20Windows.md) that is now part of the source tree in the `doc` subdirectory.
+### Note: This wiki page is out of date. We are working on a new (hopefully easier) build process for Windows. Please stay tuned.
 
 &nbsp;
 
