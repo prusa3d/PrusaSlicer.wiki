@@ -1,8 +1,5 @@
-&nbsp;
 
-### Note: This wiki page is out of date. We are working on a new (hopefully easier) build process for Windows. Please stay tuned.
-
-&nbsp;
+### Note: This wiki page applicable to the now legacy Slic3r PE versions before 1.42 which are based on Perl.
 
 ---
 
