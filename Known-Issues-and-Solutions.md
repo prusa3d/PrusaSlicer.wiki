@@ -25,3 +25,8 @@ Page is no longer responding after clicking on the left side menu (e.g. Layers, 
 Enable legacy mode for scrolling. For this you need to open a terminal and enter:
 
 `gsettings set com.canonical.desktop.interface scrollbar-mode normal`
+
+# Linux specific
+## ibus incompatibility
+If you have issues with weird behavior of keyboard input on Linux, please make sure you are not having the [ibus](https://github.com/ibus/ibus) tool running. It is known to cause issues with wxWidgets, see the discussion at [kicad list](https://bugs.launchpad.net/kicad/+bug/1385020/comments/13) and our github issue [#1943](https://github.com/prusa3d/Slic3r/issues/1943).
+
