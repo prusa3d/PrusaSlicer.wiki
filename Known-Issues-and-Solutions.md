@@ -1,5 +1,9 @@
 This document describes known problems that people ran into when running Slic3r and provides a way to solve them.
 
+# Are you color blind?
+Then you can set some colors to your liking.
+https://github.com/prusa3d/Slic3r/issues/1986#issuecomment-474235239
+
 # Running post processing perl scripts on Windows
 
 If you see the following error message:
