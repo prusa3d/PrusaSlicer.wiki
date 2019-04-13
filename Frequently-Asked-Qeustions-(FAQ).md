@@ -1,2 +1,2 @@
 ### What is the correct spelling: Plater or Platter?
-Feel free to discuss at https://github.com/prusa3d/Slic3r/issues/2074
+Feel free to discuss at #2074 or #1226.
