@@ -37,7 +37,7 @@ The following operators are allowed:
 
 All the variables available as Slic3r placeholders can be used (see a [list of placeholders](http://mauk.cc/mediawiki/index.php/Slic3r_placeholders))
 
-Also the variables are printed out on the command line (run prusa-slicer with the --help-fff resp. --help-sla for FFF resp. SLA parameters), and at the tool tips of the fields at the preset pages.
+Also the variables are printed out on the command line (run prusa-slicer with the `--help-fff` resp. `--help-sla` for FFF resp. SLA parameters), and at the tool tips of the fields at the preset pages.
 
 One may insert placeholders for the print statistics into the output file name template. PrusaSlicer supports the following placeholders for the FFF technology: "print_time", "normal_print_time", "silent_print_time", "used_filament", "extruded_volume", "total_cost", "total_weight", "total_wipe_tower_cost", "total_wipe_tower_filament", and it supports the following placeholders for the SLA technology: "print_time", "total_cost", "total_weight", "objects_used_material", "support_used_material".
 
