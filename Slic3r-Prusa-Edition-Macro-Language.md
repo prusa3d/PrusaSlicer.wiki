@@ -39,7 +39,9 @@ All the variables available as Slic3r placeholders can be used (see a [list of p
 
 Also the variables are printed out on the command line (run prusa-slicer with the `--help-fff` resp. `--help-sla` for FFF resp. SLA parameters), and at the tool tips of the fields at the preset pages.
 
-One may insert placeholders for the print statistics into the output file name template. PrusaSlicer supports the following placeholders for the FFF technology: "print_time", "normal_print_time", "silent_print_time", "used_filament", "extruded_volume", "total_cost", "total_weight", "total_wipe_tower_cost", "total_wipe_tower_filament", and it supports the following placeholders for the SLA technology: "print_time", "total_cost", "total_weight", "objects_used_material", "support_used_material".
+The output file name template supports the following variables:
+* All the variables offered by the print / filament / SLA print / SLA material / printer profiles.
+* Print statistics for the FFF technology: "print_time", "normal_print_time", "silent_print_time", "used_filament", "extruded_volume", "total_cost", "total_weight", "total_wipe_tower_cost", "total_wipe_tower_filament", and it supports the * Print statistics for the SLA technology: "print_time", "total_cost", "total_weight", "objects_used_material", "support_used_material".
 
 ### Scalar variables
 These values are scalar and can be directly referenced.
