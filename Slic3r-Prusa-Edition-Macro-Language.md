@@ -18,7 +18,7 @@ Inside either construct, Slic3r configuration variables can be accessed by their
 
 Multidimensional vectors can currently be only accessed as a simple vector variables resulting in a string value (e.g. if the `extruder_offset` placeholder holds a value of 0x0,nx0 it can only be accessed as `extruder_variable[1]` resulting in [n,0] string value -- can be posted in g-code but can not be used in arithmetic operations).
 
-Strings are identified by double quotes `"string"` and regular expressions by slashes `/regex/`.
+Strings are identified by double quotes `"string"` and regular expressions by slashes `/regex/`. Strings are not parsed recursively, i.e. curly and square brackets inside strings will appear in the output. This allows constructs such as `{"[text in square brackets]"}`.
 
 ## Allowed operators
 
