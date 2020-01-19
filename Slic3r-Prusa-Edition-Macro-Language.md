@@ -35,7 +35,7 @@ The following operators are allowed:
 
 ## Useful variables to be used inside the custom scripts and in the output file name template
 
-All the variables available as Slic3r placeholders can be used (see a [list of placeholders](http://mauk.cc/mediawiki/index.php/Slic3r_placeholders))
+All the variables available as Slic3r placeholders can be used (see a [list of placeholders](https://github.com/prusa3d/PrusaSlicer/wiki/Slic3r-placeholders-(a-copy-of-the-mauk.cc-page)))
 
 Also the variables are printed out on the command line (run prusa-slicer with the `--help-fff` resp. `--help-sla` for FFF resp. SLA parameters), and at the tool tips of the fields at the preset pages.
 
