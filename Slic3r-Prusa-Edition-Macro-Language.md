@@ -25,13 +25,14 @@ Strings are identified by double quotes `"string"` and regular expressions by sl
 The following operators are allowed:
 1. Comparison (`<, >, ==, !=, <>, <=, >=`). Example: `{if layer_height == 0.2};Do something{endif}`
 1. Boolean logic (`and, or, not`, or, equivalently, `&&, ||, !`). Example `{if layer_height > 0.1 and first_layer_temperature[0] > 220};Do something{endif}`
-1. Arithmetics (`+, -, *, /`). Example: `M104 S{first_layer_temperature[0]*2/3}` (Note that first_layer_temperature is a vector)
+1. Arithmetics (`+, -, *, /, %`). Example: `M104 S{first_layer_temperature[0]*2/3}` (Note that first_layer_temperature is a vector)
 1. Ternary operator (`<condition>? <cond_true>:<cond_false>`). This seems to need to be enclosed in parentheses to work. Example: `M104 S{(first_layer_temperature[0]>220 ? 230 : 200)}`. This expression sets the extruder temperature to either 230 or 200 depending on whether the first layer needs to be above 220°.
 1. Regular expression matching (`=~ (matching), !~ (not matching)`). Regular expressions are enclosed in slashes `/`. Example: `{if printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/};Printer is Prusa{endif}`
 
 ## Allowed functions
 
-1. min(a, b), max(a, b)
+1. `min(a, b)`, `max(a, b)`
+1. `int(a)`
 
 ## Useful variables to be used inside the custom scripts and in the output file name template
 
