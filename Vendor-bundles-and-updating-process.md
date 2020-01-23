@@ -9,32 +9,58 @@ This is an example header section:
 [vendor]
 name = Prusa Research      # Name for GUI display purposes
 config_version = 0.1.1     # This bundle version, used for updating
-config_update_url = https://example.com/location/      # Location of updates (optional), see below ...
+config_update_url = https://example.com/location     # Location of updates (optional), see below ...
+changelog_url = https://example.com/location/changelog
  
 # Section for each model starts with `printer_model:` followed by the printer model ID
 [printer_model:MK3]
 name = Original Prusa i3 MK3   # Name for GUI display purposes
 variants = 0.4; 0.25; 0.6      # Variant names separated by `;`
+technology = FFF
+family = MK3
+bed_model = mk3_bed.stl # An STL mode3l of the printer bed shape
+bed_texture = mk3.svg # An SVG showing the texture of the bed, use for company logos displayed on the build plate
+default_materials = Prusament PLA; Prusament PETG
 ```
 
-The versioning system used by PrusaSlicer is based on Semantic Versioning, the config_version field expects a version string formated as Major.minor.patch, optionally there may also be a pre-release string (such as "-alpha") appended.
+The versioning system used by PrusaSlicer is based on [Semantic Versioning](https://semver.org/), the config_version field expects a version string formated as Major.minor.patch, optionally there may also be a pre-release string (such as "-alpha") appended.
 
+### Individual preset fields for printer, filament, and print profiles
 After the header section individual preset sections follow. Each preset section's name starts with either:
 
 printer: for printer profiles
 filament: for filament profiles, or
 print: for print profiles.
-
 The colon is followed by the preset name.
 
 If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the Slic3r. This is used for inheritance where common parent profiles of various end-usage profiles are hidden.
+Examples
+```
+[printer:*common*]  # Common printer presets for Inheritance 
+[filament:*common*] # Common filament presets for Inheritance 
+[print:*common*]    # Common print presets for Inheritance
+```
 
+#### Inheritance
 Inheritance is achieved with the `inherits` field, for example:
 
-`inherits = *PLA*`
-Additionaly, presets may be associated with a specific printer model or variant with the printer_model and printer_variant fields.
+```
+[filament:Generic PLA]
+inherits = *PLA*
+```
+Additionally, presets may be associated with a specific printer model or variant with the printer_model and printer_variant fields.
 
-Online updating
+Examples
+```
+compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK2.*/ and nozzle_diameter[0]==0.4 and num_extruders==1
+or
+compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_CREALITY.*/
+or
+compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0.4
+```
+Multiple Inheritance is achived either through a chain of inheritance profiles inheriting from each parent profile as in *common* > *PLA* > Generic PLA (i.e. Generic PLA inherits from *PLA* which inherits from *common*) or through adding multiple items in the inherit field seperated by a semicolon `;` as in `inherits = *0.05mm*; *MK3*` (i.e. the print profile inherits from the *0.05mm* print profile then from the *MK3* print profile) where last wins.
+
+### Online updating
 FIXME: constraint comparison operator
 
 Note: The updating process is entirely optional.
@@ -50,7 +76,7 @@ Example index file:
 ```
 1.4
 1.3 Updated print temperature
-1.2 Added a newfilament profile
+1.2 Added a new filament profile
 max_slic3r_version=1.40.0      # This is a Slic3r version constraint
 1.1
 1.0.2
@@ -65,7 +91,7 @@ max_slic3r_version=...  , or
 min_slic3r_version=...
 The constraints are inclusive, ie. max_slic3r_version=1.40.0 means PrusaSlicer version 1.40.0 or lower.  FIXME
 
-The constraint applies to all versions below that line. This means that in the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to vesion 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
+The constraint applies to all versions below that line. This means that in the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
 
 PrusaSlicer always downloads the index first and then decides whether to download a new bundle based on the index. It will not do anything if the index cannot be obtained or is invalid.
 
@@ -75,6 +101,6 @@ Slic3r consults the index file and if it determines that an update is available,
 
 For example: "https://example.com/location/1.4.ini"    FIXME
 
-Bundle indicies (as well as updated bundles) are stored in the cache subdirectory of the user data directory. Slic3r downloads indicies and update bundles (if any) into the cache in the background. On the next application startup it consults the cache and if updated bundles were previously downloaded, it offers to apply them.
+Bundle indices (as well as updated bundles) are stored in the cache subdirectory of the user data directory. Slic3r downloads indices and update bundles (if any) into the cache in the background. On the next application startup it consults the cache and if updated bundles were previously downloaded, it offers to apply them.
 
-For the initial bootstrapping, PrusaSlicer uses indicies and bundles that come along with its installation.
+For the initial bootstrapping, PrusaSlicer uses indices and bundles that come along with its installation.
