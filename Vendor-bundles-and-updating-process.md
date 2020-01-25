@@ -60,6 +60,9 @@ compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0
 ```
 Multiple Inheritance is achived either through a chain of inheritance profiles inheriting from each parent profile as in *common* > *PLA* > Generic PLA (i.e. Generic PLA inherits from *PLA* which inherits from *common*) or through adding multiple items in the inherit field seperated by a semicolon `;` as in `inherits = *0.05mm*; *MK3*` (i.e. the print profile inherits from the *0.05mm* print profile then from the *MK3* print profile) where last wins.
 
+### Start gcode placeholders
+You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file. 
+
 ### Online updating
 FIXME: constraint comparison operator
 
