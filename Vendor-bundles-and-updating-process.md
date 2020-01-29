@@ -1,13 +1,14 @@
 # Vendor bundles and updating process
 
 Vendor bundles are a collection of system presets in a single file, optionally with inheritance.
+Each vendor has its own bundle, e.g. Creality.ini stores all profiles for Creality printers.
 
 ### Header fields
 This is an example header section:
 
 ```
 [vendor]
-name = Prusa Research      # Name for GUI display purposes
+name = Prusa Research      # Name for GUI display purposes (Configuration Wizard)
 config_version = 0.1.1     # This bundle version, used for updating
 config_update_url = https://example.com/location     # Location of updates (optional), see below ...
 changelog_url = https://example.com/location/changelog
@@ -16,8 +17,8 @@ changelog_url = https://example.com/location/changelog
 [printer_model:MK3]
 name = Original Prusa i3 MK3   # Name for GUI display purposes
 variants = 0.4; 0.25; 0.6      # Variant names separated by `;`
-technology = FFF
-family = MK3
+technology = FFF               # Either FFF or SLA
+family = MK3                   # Optional, printers from the same family will be shown together in the Configuration Wizard
 bed_model = mk3_bed.stl # An STL mode3l of the printer bed shape
 bed_texture = mk3.svg # An SVG showing the texture of the bed, use for company logos displayed on the build plate
 default_materials = Prusament PLA; Prusament PETG
@@ -28,12 +29,13 @@ The versioning system used by PrusaSlicer is based on [Semantic Versioning](http
 ### Individual preset fields for printer, filament, and print profiles
 After the header section individual preset sections follow. Each preset section's name starts with either:
 
-printer: for printer profiles
-filament: for filament profiles, or
-print: for print profiles.
+* printer: for printer profiles
+* filament: for filament profiles, or
+* print: for print profiles.
 The colon is followed by the preset name.
 
 If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the Slic3r. This is used for inheritance where common parent profiles of various end-usage profiles are hidden.
+
 Examples
 ```
 [printer:*common*]  # Common printer presets for Inheritance 
@@ -59,6 +61,22 @@ or
 compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0.4
 ```
 Multiple Inheritance is achived either through a chain of inheritance profiles inheriting from each parent profile as in *common* > *PLA* > Generic PLA (i.e. Generic PLA inherits from *PLA* which inherits from *common*) or through adding multiple items in the inherit field seperated by a semicolon `;` as in `inherits = *0.05mm*; *MK3*` (i.e. the print profile inherits from the *0.05mm* print profile then from the *MK3* print profile) where last wins.
+
+#### Sample print profile
+The "**@**" symbol is used as a separator of a logical name from the full name. The logical name of the print preset is used in the main screen. It is also used in the configuration wizard (filaments selection).
+
+```
+# MK3 #
+[print:0.10mm DETAIL @MK3]      # Only "0.10mm DETAIL" will be visible to the user
+inherits = *0.10mm*; *MK3*      # This profiles inherits from two other profiles
+# alias = 0.10mm DETAIL         # Previous name of this profile before renaming
+bridge_speed = 30
+compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK3.*/ and nozzle_diameter[0]==0.4 and ! single_extruder_multi_material
+external_perimeter_speed = 25
+infill_acceleration = 1250
+fill_pattern = gyroid
+fill_density = 15%
+```
 
 ### Start gcode placeholders
 You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file. 
