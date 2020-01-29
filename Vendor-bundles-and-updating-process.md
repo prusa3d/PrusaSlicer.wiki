@@ -68,7 +68,7 @@ FIXME: constraint comparison operator
 
 Note: The updating process is entirely optional.
 
-A bundle that is to be updated automatically by PrusaSlicerfrom the network needs a config_update_url in its [vendor] section at the top of the file.
+A bundle that is to be updated automatically by PrusaSlicer from the network needs a config_update_url in its [vendor] section at the top of the file.
 
 The config_update_url URL is used as a base for constructing URLs to get a bundle index and specific bundle versions.
 
