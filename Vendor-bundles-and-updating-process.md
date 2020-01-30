@@ -1,7 +1,7 @@
 # Vendor bundles and updating process
 
 Vendor bundles are a collection of system presets in a single file, optionally with inheritance.
-Each vendor has its own bundle, e.g. Creality.ini stores all profiles for Creality printers.
+Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for Prusa printers.
 
 ### Header fields
 This is an example header section:
@@ -32,9 +32,10 @@ After the header section individual preset sections follow. Each preset section'
 * printer: for printer profiles
 * filament: for filament profiles, or
 * print: for print profiles.
+
 The colon is followed by the preset name.
 
-If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the Slic3r. This is used for inheritance where common parent profiles of various end-usage profiles are hidden.
+If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the PrusaSlicer. This is used for inheritance where common parent profiles of various end-usage profiles are hidden. If you're familiar with object-oriented programming, you can think about such a profile as an _abstract class_.
 
 Examples
 ```
@@ -44,13 +45,24 @@ Examples
 ```
 
 #### Inheritance
+Different profiles often share a lot of settings and only differ in a few specific settings. To make the Vendor bundle easier to maintain and read, you can take advantage of inheriting values from a previously defined profile. 
 Inheritance is achieved with the `inherits` field, for example:
 
 ```
-[filament:Generic PLA]
+[filament:Prusament PLA]
 inherits = *PLA*
+filament_vendor = Prusa Polymers
+temperature = 215
+filament_cost = 24.99
+filament_density = 1.24
+filament_notes = "Affordable filament for everyday printing in premium quality manufactured in-house by Josef Prusa"
 ```
-Additionally, presets may be associated with a specific printer model or variant with the printer_model and printer_variant fields.
+In this case, we first defined a common PLA profile that sets up most of the values. A Prusament profile will inherit all of the values of the common profile and then we can change only a few values specific to the brand. Changes to the common PLA profile will get propagated to all profiles that inherit its settings.
+
+Multiple Inheritance is achieved either through a chain of inheritance profiles inheriting from each parent profile as in *common* > *PLA* > Generic PLA (i.e. Generic PLA inherits from *PLA* which inherits from *common*) or through adding multiple items in the inherit field separated by a semicolon `;` as in `inherits = *0.05mm*; *MK3*` (i.e. the print profile inherits from the *0.05mm* print profile then from the *MK3* print profile) where last wins.
+
+#### Associating presets with a specific printer
+Presets may be associated with a specific printer model or a variant with the printer_model and printer_variant fields.
 
 Examples
 ```
@@ -60,10 +72,9 @@ compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_CREALITY.*/
 or
 compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0.4
 ```
-Multiple Inheritance is achived either through a chain of inheritance profiles inheriting from each parent profile as in *common* > *PLA* > Generic PLA (i.e. Generic PLA inherits from *PLA* which inherits from *common*) or through adding multiple items in the inherit field seperated by a semicolon `;` as in `inherits = *0.05mm*; *MK3*` (i.e. the print profile inherits from the *0.05mm* print profile then from the *MK3* print profile) where last wins.
+
 
 #### Sample print profile
-The "**@**" symbol is used as a separator of a logical name from the full name. The logical name of the print preset is used in the main screen. It is also used in the configuration wizard (filaments selection).
 
 ```
 # MK3 #
@@ -77,6 +88,22 @@ infill_acceleration = 1250
 fill_pattern = gyroid
 fill_density = 15%
 ```
+
+#### Profile name aliases
+The logical name of a print or filament preset (alias) is used in the main screen. It is also used in the configuration wizard (filaments selection). There are two ways to change the name of the profile visible to the user while internally keeping the name unique:
+
+* the @ symbol
+* the alias text
+
+If neither is used, PrusaSlicer uses the full name as the alias.
+
+The "**@**" symbol is used as a separator of a logical name from the full name, the suffix will be hidden.
+The alias can be used to achieve the same result, but also to make a change in the beginning of the name (not just to remove a suffix).
+
+Example:
+Full name: print:0.10mm DETAIL @0.25 nozzle MK3
+Logical name: print:0.10mm DETAIL
+Alias: print:0.10mm DETAIL
 
 ### Start gcode placeholders
 You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file. 
