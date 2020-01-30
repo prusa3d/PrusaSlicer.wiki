@@ -44,10 +44,32 @@ Examples
 [print:*common*]    # Common print presets for Inheritance
 ```
 
-#### Inheritance
-Different profiles often share a lot of settings and only differ in a few specific settings. To make the Vendor bundle easier to maintain and read, you can take advantage of inheriting values from a previously defined profile. 
-Inheritance is achieved with the `inherits` field, for example:
+Example printer profile
+```
+[printer_model:MINI]
+name = Original Prusa MINI
+variants = 0.4; 0.25; 0.6
+technology = FFF
+family = MINI
+bed_model = mini_bed.stl
+bed_texture = mini.svg
+default_materials = Prusament PLA; Prusament PETG @MINI
+```
 
+Example print profile
+```
+# MK3 #
+[print:0.10mm DETAIL @MK3]      # Only "0.10mm DETAIL" will be visible to the user
+inherits = *0.10mm*; *MK3*      # This profiles inherits from two other profiles
+# alias = 0.10mm DETAIL         # An alternative way to change the name of the profile visible to the user
+bridge_speed = 30
+compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK3.*/ and nozzle_diameter[0]==0.4 and ! single_extruder_multi_material
+external_perimeter_speed = 25
+infill_acceleration = 1250
+fill_pattern = gyroid
+fill_density = 15%
+```
+Example filament profile
 ```
 [filament:Prusament PLA]
 inherits = *PLA*
@@ -55,7 +77,14 @@ filament_vendor = Prusa Polymers
 temperature = 215
 filament_cost = 24.99
 filament_density = 1.24
-filament_notes = "Affordable filament for everyday printing in premium quality manufactured in-house by Josef Prusa"
+```
+#### Inheritance
+Different profiles often share a lot of settings and only differ in a few specific settings. To make the Vendor bundle easier to maintain and read, you can take advantage of inheriting values from a previously defined profile. 
+Inheritance is achieved with the `inherits` field, for example:
+
+```
+[filament:Prusament PLA]
+inherits = *PLA*
 ```
 In this case, we first defined a common PLA profile that sets up most of the values. A Prusament profile will inherit all of the values of the common profile and then we can change only a few values specific to the brand. Changes to the common PLA profile will get propagated to all profiles that inherit its settings.
 
@@ -73,22 +102,6 @@ or
 compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0.4
 ```
 
-
-#### Sample print profile
-
-```
-# MK3 #
-[print:0.10mm DETAIL @MK3]      # Only "0.10mm DETAIL" will be visible to the user
-inherits = *0.10mm*; *MK3*      # This profiles inherits from two other profiles
-# alias = 0.10mm DETAIL         # An alternative way to change the name of the profile visible to the user
-bridge_speed = 30
-compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK3.*/ and nozzle_diameter[0]==0.4 and ! single_extruder_multi_material
-external_perimeter_speed = 25
-infill_acceleration = 1250
-fill_pattern = gyroid
-fill_density = 15%
-```
-
 #### Profile name aliases
 The logical name of a print or filament preset (alias) is used in the main screen. It is also used in the configuration wizard (filaments selection). There are two ways to change the name of the profile visible to the user while internally keeping the name unique:
 
@@ -101,10 +114,13 @@ The "**@**" symbol is used as a separator of a logical name from the full name, 
 The alias can be used to achieve the same result, but also to make a change in the beginning of the name (not just to remove a suffix).
 
 Example:
-Full name: print:0.10mm DETAIL @0.25 nozzle MK3
-Logical name: print:0.10mm DETAIL
-Alias: print:0.10mm DETAIL
 
+Full name:        print:0.10mm DETAIL @0.25 nozzle MK3
+
+Logical  name:    print:0.10mm DETAIL
+
+Alias:            print:0.10mm DETAIL
+ 
 ### Start gcode placeholders
 You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file. 
 
