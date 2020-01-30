@@ -69,7 +69,7 @@ The "**@**" symbol is used as a separator of a logical name from the full name. 
 # MK3 #
 [print:0.10mm DETAIL @MK3]      # Only "0.10mm DETAIL" will be visible to the user
 inherits = *0.10mm*; *MK3*      # This profiles inherits from two other profiles
-# alias = 0.10mm DETAIL         # Previous name of this profile before renaming
+# alias = 0.10mm DETAIL         # An alternative way to change the name of the profile visible to the user
 bridge_speed = 30
 compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK3.*/ and nozzle_diameter[0]==0.4 and ! single_extruder_multi_material
 external_perimeter_speed = 25
