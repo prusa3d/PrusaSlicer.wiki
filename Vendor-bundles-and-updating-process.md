@@ -33,7 +33,7 @@ After the header section individual preset sections follow. Each preset section'
 * filament: for filament profiles, or
 * print: for print profiles.
 
-The colon is followed by the preset name.
+The colon is followed by the preset name. **This name has to be globally unique** (across all .ini files). For example, the "Prusament PLA" profile defined for the Creality Ender-3 printer is named "Prusament PLA @ENDER3", although only "Prusament PLA" is shown in the Filament installation wizard and at the Plater, more about name aliases later.
 
 If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the PrusaSlicer. This is used for inheritance where common parent profiles of various end-usage profiles are hidden.
 
