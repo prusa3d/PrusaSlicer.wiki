@@ -27,7 +27,7 @@ default_materials = Prusament PLA; Prusament PETG
 The versioning system used by PrusaSlicer is based on [Semantic Versioning](https://semver.org/), the config_version field expects a version string formated as Major.minor.patch, optionally there may also be a pre-release string (such as "-alpha") appended.
 
 ### Individual preset fields for printer, filament, and print profiles
-After the header section individual preset sections follow. Each preset section's name starts with either:
+After the header section, individual preset sections follow. Each preset section's name starts with either:
 
 * printer: for printer profiles
 * filament: for filament profiles, or
@@ -91,9 +91,10 @@ In this case, we first defined a common PLA profile that sets up most of the val
 Multiple Inheritance is achieved either through a chain of inheritance profiles inheriting from each parent profile as in *common* > *PLA* > Generic PLA (i.e. Generic PLA inherits from *PLA* which inherits from *common*) or through adding multiple items in the inherit field separated by a semicolon `;` as in `inherits = *0.05mm*; *MK3*` (i.e. the print profile inherits from the *0.05mm* print profile then from the *MK3* print profile) where last wins.
 
 #### Associating presets with a specific printer
-Presets may be associated with a specific printer model or a variant with the printer_model and printer_variant fields.
+PrusaSlicer binds the Printer and Filament profile to the Printer profile using the `compatible_printers_condition` configuration value. With the introduction of the 3rd party printers, we are also suppressing Printer and Filament profiles from other vendors, therefore **each vendor has to define a full set of Printer and Filament profiles** in his config vendor bundle.
+Presets may be associated with a specific printer model or a variant with the `printer_model` and `printer_variant fields`.
 
-Examples
+Examples:
 ```
 compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK2.*/ and nozzle_diameter[0]==0.4 and num_extruders==1
 or
@@ -103,7 +104,7 @@ compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0
 ```
 
 #### Profile name aliases
-The logical name (alias) of a print or filament preset is used in the main screen. It is also used in the configuration wizard (filaments selection). There are two ways to change the name of the profile visible to the user while internally keeping the name unique:
+The logical name (alias) of a print or filament preset is used in the main screen. It is also used in the configuration wizard (filaments selection). There are two ways to change the name of the profile visible to the user while internally keeping the name globally unique:
 
 * the @ symbol
 * the alias text
