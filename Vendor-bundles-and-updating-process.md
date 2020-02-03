@@ -35,7 +35,7 @@ After the header section individual preset sections follow. Each preset section'
 
 The colon is followed by the preset name.
 
-If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the PrusaSlicer. This is used for inheritance where common parent profiles of various end-usage profiles are hidden. If you're familiar with object-oriented programming, you can think about such a profile as an _abstract class_.
+If the name is enclosed with asterisks (eg. `[filament:*PLA*]`) then the preset is marked internal and is not available in the PrusaSlicer. This is used for inheritance where common parent profiles of various end-usage profiles are hidden.
 
 Examples
 ```
@@ -158,6 +158,7 @@ Each line is either a bundle version number, optionally followed by a string exp
 `min_slic3r_version=...`
 The constraints are inclusive, ie. `max_slic3r_version=1.40.0` means PrusaSlicer version 1.40.0 or lower.
 
+The index file is read from top to bottom
 **The constraint applies to all versions below that line**. This means that in the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
 
 ```
