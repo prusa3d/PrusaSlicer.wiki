@@ -103,7 +103,7 @@ compatible_printers_condition = printer_model=="BIBO2" and nozzle_diameter[0]==0
 ```
 
 #### Profile name aliases
-The logical name of a print or filament preset (alias) is used in the main screen. It is also used in the configuration wizard (filaments selection). There are two ways to change the name of the profile visible to the user while internally keeping the name unique:
+The logical name (alias) of a print or filament preset is used in the main screen. It is also used in the configuration wizard (filaments selection). There are two ways to change the name of the profile visible to the user while internally keeping the name unique:
 
 * the @ symbol
 * the alias text
