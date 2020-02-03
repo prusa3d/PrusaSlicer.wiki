@@ -135,8 +135,8 @@ config_update_url = https://example.com/location
 
 The config_update_url URL is used as a base for constructing URLs to get a bundle index and specific bundle versions.
 
-#### Index file
-The index is a simple text file listing the bundle versions and specifying Slic3r compatibility constraints. Version strings are in the same Semver format as described above.
+#### Index file and compatibility constraints
+The index is a simple text file listing the bundle versions and specifying PrusaSlicer compatibility constraints. Version strings are in the same Semver format as described above.
 
 Example index file:
 
@@ -152,22 +152,36 @@ max_slic3r_version=1.40.0      # This is a Slic3r version constraint
 0.9-alpha
 ```
 
-Each line is either a bundle version number, optionally followed by a string explanation of the changes, or a Slic3r version constraint. The constraint may be either
+Each line is either a bundle version number, optionally followed by a string explanation of the changes, or a PrusaSlicer version constraint. The constraint may be either
 
-max_slic3r_version=...  , or
-min_slic3r_version=...
-The constraints are inclusive, ie. max_slic3r_version=1.40.0 means PrusaSlicer version 1.40.0 or lower.  FIXME
+`max_slic3r_version=...`  , or
+`min_slic3r_version=...`
+The constraints are inclusive, ie. `max_slic3r_version=1.40.0` means PrusaSlicer version 1.40.0 or lower.
 
-The constraint applies to all versions below that line. This means that in the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
+**The constraint applies to all versions below that line**. This means that in the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
+
+```
+min_slic3r_version = 2.1.1-beta0
+1.0.8 Various changes in FFF profiles, new filaments/materials added. See changelog.
+1.0.7 Updated layer height limits for MINI
+1.0.6 Added Prusa MINI profiles
+min_slic3r_version = 2.1.0-alpha0
+1.0.5 Added SLA materials
+1.0.4 Updated firmware version and 0.25mm nozzle profiles
+1.0.3 Added filament profiles
+```
+
+In this example, profiles 1.0.8, 1.0.7 and 1.0.6 require at least version 2.1.1-beta0.
+Profiles 1.0.5, 1.0.4 and 1.0.3 require at least version 2.1.0-alpha0.
 
 PrusaSlicer always downloads the index first and then decides whether to download a new bundle based on the index. It will not do anything if the index cannot be obtained or is invalid.
 
 The index URL is constructed by appending "index.idx" to the config_update_url. In the above example, this would be "https://example.com/location/index.idx"
 
-Slic3r consults the index file and if it determines that an update is available, it will download a new bundle from an URL constructed by appending the version string and an ".ini" extension to the config_update_url.
+PrusaSlicer consults the index file and if it determines that an update is available, it will download a new bundle from an URL constructed by appending the version string and an ".ini" extension to the config_update_url.
 
-For example: "https://example.com/location/1.4.ini"    FIXME
+For example: "https://example.com/location/1.4.ini" or a [real example from the PrusaResearch repository](http://files.prusa3d.com/wp-content/uploads/repository/PrusaSlicer-settings-master/live/PrusaResearch/1.0.8.ini).
 
-Bundle indices (as well as updated bundles) are stored in the cache subdirectory of the user data directory. Slic3r downloads indices and update bundles (if any) into the cache in the background. On the next application startup it consults the cache and if updated bundles were previously downloaded, it offers to apply them.
+Bundle indices (as well as updated bundles) are stored in the cache subdirectory of the user data directory. PrusaSlicer downloads indices and update bundles (if any) into the cache in the background. On the next application startup, it consults the cache and if updated bundles were previously downloaded, it offers to apply them.
 
 For the initial bootstrapping, PrusaSlicer uses indices and bundles that come along with its installation.
