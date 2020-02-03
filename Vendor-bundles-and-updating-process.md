@@ -158,8 +158,11 @@ Each line is either a bundle version number, optionally followed by a string exp
 `min_slic3r_version=...`
 The constraints are inclusive, ie. `max_slic3r_version=1.40.0` means PrusaSlicer version 1.40.0 or lower.
 
-The index file is read from top to bottom
-**The constraint applies to all versions below that line**. This means that in the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
+The index file is read from top to bottom, each line is compared with the last `max_slic3r_version`, or `min_slic3r_version`.
+
+`min_slic3r_version` <= vendor budle version <= `max_slic3r_version`
+
+That means that **the constraint applies to all versions below that line**. In the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
 
 ```
 min_slic3r_version = 2.1.1-beta0
@@ -174,6 +177,35 @@ min_slic3r_version = 2.1.0-alpha0
 
 In this example, profiles 1.0.8, 1.0.7 and 1.0.6 require at least version 2.1.1-beta0.
 Profiles 1.0.5, 1.0.4 and 1.0.3 require at least version 2.1.0-alpha0.
+
+#### Release, release candidate, beta and alpha versions
+The vendor bundle version can be tagged as a release candidate, beta or alpha version by appending a tag after the version number.
+
+Example:
+
+```
+0.8.0 Updated for the PrusaSlicer 2.0.0 final release
+0.8.0-rc1 Updated SLA profiles
+0.8.0-rc Updated for the PrusaSlicer 2.0.0-rc release
+0.8.0-beta1 Updated SLA profiles
+0.8.0-beta Updated SLA profiles
+0.8.0-alpha9 Updated SLA and FFF profiles
+0.8.0-alpha8 Updated SLA and FFF profiles
+0.8.0-alpha7 Updated SLA and FFF profiles
+```
+Depending on the PrusaSlicer release type (release, release candidate, beta, alpha), only specific vendor bundle versions are be accepted:
+
+Release:              Only release bundle versions
+
+Release candidate:    Release and release candidate bundle versions
+
+Beta:                 Everything except for alpha bundle versions
+
+Alpha:                All bundle versions
+
+This way it's possible to upload, for example, a new bundle alpha/beta version and it will be automatically ignored by stable releases of PrusaSlicer.
+
+#### Checking and updating to a newer vendor bundle version
 
 PrusaSlicer always downloads the index first and then decides whether to download a new bundle based on the index. It will not do anything if the index cannot be obtained or is invalid.
 
