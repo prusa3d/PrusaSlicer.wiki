@@ -125,14 +125,17 @@ Alias:            print:0.10mm DETAIL
 You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file. 
 
 ### Online updating
-FIXME: constraint comparison operator
-
 Note: The updating process is entirely optional.
 
 A bundle that is to be updated automatically by PrusaSlicer from the network needs a config_update_url in its [vendor] section at the top of the file.
 
+```
+config_update_url = https://example.com/location
+```
+
 The config_update_url URL is used as a base for constructing URLs to get a bundle index and specific bundle versions.
 
+#### Index file
 The index is a simple text file listing the bundle versions and specifying Slic3r compatibility constraints. Version strings are in the same Semver format as described above.
 
 Example index file:
