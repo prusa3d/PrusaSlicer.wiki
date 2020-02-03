@@ -79,8 +79,7 @@ filament_cost = 24.99
 filament_density = 1.24
 ```
 #### Inheritance
-Different profiles often share a lot of settings and only differ in a few specific settings. To make the Vendor bundle easier to maintain and read, you can take advantage of inheriting values from a previously defined profile. 
-Inheritance is achieved with the `inherits` field, for example:
+Different profiles often share a lot of settings and only differ in a few specific settings. To make the Vendor bundle easier to maintain and read, you can take advantage of inheriting values from a previously defined profile. You can only inherit from profiles within the same config file. For example, you cannot inherit from Creality.ini inside PrusaResearch.ini. Inheritance is achieved with the `inherits` field, for example:
 
 ```
 [filament:Prusament PLA]
