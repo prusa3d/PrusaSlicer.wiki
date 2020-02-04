@@ -5,7 +5,7 @@ _**Note 2**: This is not the official documentation of the Slic3r PE macro langu
 
 ## Allowed constructs
 
-Slic3r PE allows two types of macro constructs in the custom GCode sections:
+Slic3r PE allows the following types of macro constructs in the custom GCode sections:
 1. Conditional evaluation:
 
 `{if <condition_1>}<GCode_condition_1>[{elsif <condition_2>}<GCode_condition_2>][{else}<GCode_else>]{endif}`
@@ -13,6 +13,9 @@ Slic3r PE allows two types of macro constructs in the custom GCode sections:
 2. Expression evaluation:
 
 `{<expression>}`
+
+3. Legacy placeholder syntax:
+`[variable]` or `[variable_index]`
 
 Inside either construct, Slic3r configuration variables can be accessed by their names (e.g. `layer_z`) and elements of vector variables can be accessed by using square braces (e.g. `temperature[0]` refers to the temperature of the first extruder).
 
@@ -51,6 +54,8 @@ These values are scalar and can be directly referenced.
 * printer_notes (string)
 * layer_z (only available in layer change GCode)
 * layer_num (only available in layer change GCode)
+
+Some variables are defined by complex formulas. For example, the `perimeter_extrusion_width` if left to zero takes the value of `extrusion_width` if non zero, otherwise a default `perimeter_extrusion_width` is calculated for the current `layer_height`. These substitutions are only done for the new syntax expressions (enclosed in curly braces `{}`), while the expressions written using the old placeholder syntax (enclosed in square braces `[]`) are interpreted verbatim.
 
 ### Vector (array variables)
 These variables are arrays and need to be accessed.
