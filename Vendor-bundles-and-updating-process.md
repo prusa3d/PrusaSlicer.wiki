@@ -122,7 +122,9 @@ Logical  name:    print:0.10mm DETAIL
 Alias:            print:0.10mm DETAIL
  
 ### Start gcode placeholders
-You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file. 
+You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file.
+
+[More placeholder tokens are listed in the WIKI](https://github.com/prusa3d/PrusaSlicer/wiki/Slic3r-placeholders-(a-copy-of-the-mauk.cc-page))
 
 ### Online updating
 Note: The updating process is entirely optional.
