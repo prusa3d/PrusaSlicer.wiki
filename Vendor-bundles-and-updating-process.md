@@ -120,13 +120,16 @@ Full name:        print:0.10mm DETAIL @0.25 nozzle MK3
 Logical  name:    print:0.10mm DETAIL
 
 Alias:            print:0.10mm DETAIL
- 
-### Start gcode placeholders
+
+### Custom GCode specific information
+This section details information about custom GCode modifiers.
+
+#### GCode placeholders
 You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool]` placeholder will be replaced with the initial tool number before the slicer gcode is exported to a file.
 
 [More placeholder tokens are listed in the Wiki](https://github.com/prusa3d/PrusaSlicer/wiki/Slic3r-placeholders-(a-copy-of-the-mauk.cc-page))
 
-### Macro constructs in the custom GCode sections
+#### Macro constructs in the custom GCode sections
 Custom GCode sections also allow the use of Conditional evaluations `if else`, and Expression evaluations `{<expression>}` in addition to the Legacy placeholder syntax: `[variable]`
 
 [More details on custom gcode macro constructs are listed in the Wiki](https://github.com/prusa3d/PrusaSlicer/wiki/Slic3r-Prusa-Edition-Macro-Language)
