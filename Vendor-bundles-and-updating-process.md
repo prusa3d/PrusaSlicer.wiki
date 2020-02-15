@@ -60,7 +60,7 @@ Example print profile
 ```
 # MK3 #
 [print:0.10mm DETAIL @MK3]      # Only "0.10mm DETAIL" will be visible to the user
-inherits = *0.10mm*; *MK3*      # This profiles inherits from two other profiles
+inherits = *0.10mm*; *MK3*      # This profile inherits from two other profiles
 # alias = 0.10mm DETAIL         # An alternative way to change the name of the profile visible to the user
 bridge_speed = 30
 compatible_printers_condition = printer_notes=~/.*PRINTER_VENDOR_PRUSA3D.*/ and printer_notes=~/.*PRINTER_MODEL_MK3.*/ and nozzle_diameter[0]==0.4 and ! single_extruder_multi_material
@@ -133,6 +133,32 @@ You can use `T[initial_tool]` placeholder in the start gcode. The `[initial_tool
 Custom GCode sections also allow the use of Conditional evaluations `if else`, and Expression evaluations `{<expression>}` in addition to the Legacy placeholder syntax: `[variable]`
 
 [More details on custom gcode macro constructs are listed in the Wiki](https://github.com/prusa3d/PrusaSlicer/wiki/Slic3r-Prusa-Edition-Macro-Language)
+
+### Multi-Extruder definitions
+The easiest wat to build a config bundle for multi-extruder printers is to start by building a custom printer definition in the PrusaSlicer user interface. Once the multi extruder profiles are prepared in the slicer, export the settings as a config bundle. This exported file will contain all of the multi extruder specific settings. Edit the exported config bundle to your liking, mainly adding the header and trying to reduce config redundancy by using the inheritance.
+
+Multi-extruder setting values are set in extruder order and are a comma-separated list. Below is an example list showing some of the possible multi-extruder settings set up for a dual extruder.
+
+```
+deretract_speed = 40,40
+extruder_colour = #FFFF00;#229403
+extruder_offset = 0x0,0x0
+max_layer_height = 0.3,0.3
+min_layer_height = 0.05,0.05
+nozzle_diameter = 0.4,0.4
+retract_before_travel = 2,2
+retract_before_wipe = 70%,70%
+retract_layer_change = 1,1
+retract_length = 4,4
+retract_length_toolchange = 1,1
+retract_lift = 0,0
+retract_lift_above = 0,0
+retract_lift_below = 0,0
+retract_restart_extra = 0,0
+retract_restart_extra_toolchange = 0,0
+retract_speed = 40,40
+wipe = 1,1
+```
 
 ### Online updating
 Note: The updating process is entirely optional.
