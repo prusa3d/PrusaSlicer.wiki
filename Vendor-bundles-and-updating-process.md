@@ -139,7 +139,7 @@ The easiest wat to build a config bundle for multi-extruder printers is to start
 
 Multi-extruder setting values are set in extruder order and are a comma-separated list. Below is an example list showing some of the possible multi-extruder settings set up for a dual extruder.
 
-```
+```ini
 deretract_speed = 40,40
 extruder_colour = #FFFF00;#229403
 extruder_offset = 0x0,0x0
@@ -158,6 +158,16 @@ retract_restart_extra = 0,0
 retract_restart_extra_toolchange = 0,0
 retract_speed = 40,40
 wipe = 1,1
+```
+
+#### Single Extruder Multi-Material fields
+The following fields only apply to Prusa's multi-material upgrade or similar single-nozzle multi-material printers. These settings do not apply to traditional dual-extruder or other multi-extruder printers. These settings are not visible in the UI unless the "Single Extruder Multi Material" parameter is enabled.
+```ini
+parking_pos_retraction = 92
+cooling_tube_length = 5
+cooling_tube_retraction = 91.5
+extra_loading_move = -2
+high_current_on_filament_swap = 0
 ```
 
 ### Online updating
