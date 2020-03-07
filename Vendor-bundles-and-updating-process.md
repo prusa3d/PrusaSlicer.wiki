@@ -140,23 +140,23 @@ The easiest wat to build a config bundle for multi-extruder printers is to start
 Multi-extruder setting values are set in extruder order and are a comma-separated list. Below is an example list showing some of the possible multi-extruder settings set up for a dual extruder.
 
 ```ini
-deretract_speed = 40,40
+deretract_speed = 0,0 # Setting this value to 0 will use that same value as the retract speed.
 extruder_colour = #FFFF00;#229403
 extruder_offset = 0x0,0x0
 max_layer_height = 0.3,0.3
 min_layer_height = 0.05,0.05
 nozzle_diameter = 0.4,0.4
-retract_before_travel = 2,2
+retract_before_travel = 1.5,1.5
 retract_before_wipe = 70%,70%
 retract_layer_change = 1,1
-retract_length = 4,4
+retract_length = 1.5,1.5
 retract_length_toolchange = 1,1
 retract_lift = 0,0
 retract_lift_above = 0,0
 retract_lift_below = 0,0
 retract_restart_extra = 0,0
 retract_restart_extra_toolchange = 0,0
-retract_speed = 40,40
+retract_speed = 20,20
 wipe = 1,1
 ```
 
