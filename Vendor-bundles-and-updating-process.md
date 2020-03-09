@@ -170,6 +170,17 @@ extra_loading_move = -2
 high_current_on_filament_swap = 0
 ```
 
+### Custom SVG and PNG bed textures
+The Nano SVG parser, which PrusaSlicer uses, does not support every feature of the SVG format. We suggest the following workflow to correctly export SVG texture from Adobe Illustrator:
+
+File - Export - Export As
+Tick Use Artboards to make sure that the resulting size is correct
+In the SVG Options dialog pick:
+Styling - Inline style (Internal CSS is NOT supported)
+Confirm with OK
+
+More details on Custom SVG and PNG bed textures are in the [Prusa Knowledge Base](https://help.prusa3d.com/en/article/custom-svg-png-bed-textures_124612)
+
 ### Online updating
 Note: The updating process is entirely optional.
 
