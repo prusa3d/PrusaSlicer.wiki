@@ -10,7 +10,7 @@ name = Prusa Research      # Name for GUI display purposes (Configuration Wizard
 config_version = 0.1.1     # This bundle version, used for updating
 config_update_url = https://example.com/location     # Location of updates (optional), see below ...
 changelog_url = https://example.com/location/changelog
- 
+
 # Section for each model starts with `printer_model:` followed by the printer model ID
 [printer_model:MK3]
 name = Original Prusa i3 MK3   # Name for GUI display purposes
@@ -21,7 +21,6 @@ bed_model = mk3_bed.stl # An STL mode3l of the printer bed shape
 bed_texture = mk3.svg # An SVG showing the texture of the bed, use for company logos displayed on the build plate
 default_materials = Prusament PLA; Prusament PETG
 ```
-
 The versioning system used by PrusaSlicer is based on [Semantic Versioning](https://semver.org/), the config_version field expects a version string formated as Major.minor.patch, optionally there may also be a pre-release string (such as "-alpha") appended.
 
 ### Individual preset fields for printer, filament, and print profiles
@@ -43,19 +42,24 @@ Examples
 ```
 
 Example printer profile
+```ini
+[printer:Original Prusa i3 MK2S 0.25 nozzle]
+inherits = *common*
+max_layer_height = 0.15
+min_layer_height = 0.05
+nozzle_diameter = 0.25
+retract_length = 1
+retract_speed = 50
+variable_layer_height = 1
+printer_variant = 0.25
+retract_lift = 0.15
+default_print_profile = 0.10mm DETAIL 0.25 nozzle
 ```
-[printer_model:MINI]
-name = Original Prusa MINI
-variants = 0.4; 0.25; 0.6
-technology = FFF
-family = MINI
-bed_model = mini_bed.stl
-bed_texture = mini.svg
-default_materials = Prusament PLA; Prusament PETG @MINI
-```
+#### Printer variants and specialized configurations for printer profiles
+Printer variants and specialized configurations of a printer model should not have separate printer models. Printer profiles are used to handle all printer variants and specialized configurations of a printer model. For examples of Printer variants of nozzle size, please see the [PrusaResearch configurations](https://github.com/prusa3d/PrusaSlicer/blob/master/resources/profiles/PrusaResearch.ini). For examples of specialized Printer configurations for a printer model, please see the [BIBO configurations](https://github.com/prusa3d/PrusaSlicer/blob/master/resources/profiles/BIBO.ini) illustrating setting a dual extruder up for single extrusion with left or right nozzles and for Ditto printing capable multi-extruders how to set up specialized ditto printing printer profiles. Additional examples of custom printer configurations like the Prusa MK2 with Multi-material, please see the [PrusaResearch configurations](https://github.com/prusa3d/PrusaSlicer/blob/master/resources/profiles/PrusaResearch.ini)
 
 Example print profile
-```
+```ini
 # MK3 #
 [print:0.10mm DETAIL @MK3]      # Only "0.10mm DETAIL" will be visible to the user
 inherits = *0.10mm*; *MK3*      # This profile inherits from two other profiles
@@ -67,8 +71,9 @@ infill_acceleration = 1250
 fill_pattern = gyroid
 fill_density = 15%
 ```
+
 Example filament profile
-```
+```ini
 [filament:Prusament PLA]
 inherits = *PLA*
 filament_vendor = Prusa Polymers
@@ -79,7 +84,7 @@ filament_density = 1.24
 #### Inheritance
 Different profiles often share a lot of settings and only differ in a few specific settings. To make the Vendor bundle easier to maintain and read, you can take advantage of inheriting values from a previously defined profile. You can only inherit from profiles within the same config file. For example, you cannot inherit from Creality.ini inside PrusaResearch.ini. Inheritance is achieved with the `inherits` field, for example:
 
-```
+```ini
 [filament:Prusament PLA]
 inherits = *PLA*
 ```
@@ -184,7 +189,7 @@ Note: The updating process is entirely optional.
 
 A bundle that is to be updated automatically by PrusaSlicer from the network needs a config_update_url in its [vendor] section at the top of the file.
 
-```
+```ini
 config_update_url = https://example.com/location
 ```
 
@@ -195,7 +200,7 @@ The index is a simple text file listing the bundle versions and specifying Prusa
 
 Example index file:
 
-```
+```ini
 1.4
 1.3 Updated print temperature
 1.2 Added a new filament profile
@@ -219,7 +224,7 @@ The index file is read from top to bottom, each line is compared with the last `
 
 That means that **the constraint applies to all versions below that line**. In the example above, PrusaSlicer version up to 1.40.0 will only update this bundle up to version 1.1 and then it will stick with this version. On the other hand, PrusaSlicer version 1.41.0, for example, will update to 1.4.
 
-```
+```ini
 min_slic3r_version = 2.1.1-beta0
 1.0.8 Various changes in FFF profiles, new filaments/materials added. See changelog.
 1.0.7 Updated layer height limits for MINI
@@ -238,7 +243,7 @@ The vendor bundle version can be tagged as a release candidate, beta or alpha ve
 
 Example:
 
-```
+```ini
 0.8.0 Updated for the PrusaSlicer 2.0.0 final release
 0.8.0-rc1 Updated SLA profiles
 0.8.0-rc Updated for the PrusaSlicer 2.0.0-rc release
