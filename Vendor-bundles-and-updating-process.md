@@ -1,5 +1,3 @@
-# Vendor bundles and updating process
-
 Vendor bundles are a collection of system presets in a single file, optionally with inheritance.
 Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for Prusa printers.
 
