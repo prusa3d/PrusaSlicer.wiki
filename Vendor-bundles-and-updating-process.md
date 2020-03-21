@@ -40,6 +40,7 @@ Examples
 [filament:*common*] # Common filament presets for Inheritance 
 [print:*common*]    # Common print presets for Inheritance
 ```
+For some additional guidance on creating printer and print profiles in the GUI see [this article by Bob George](http://projects.ttlexceeded.com/3dprinting_prusaslicer_profiles.html) a frequent contributor to the Prusa support forums.
 
 Example printer profile
 ```ini
