@@ -1,1 +1,1 @@
-Welcome to the Slic3r wiki!
+Welcome to the PrusaSlicer wiki!
