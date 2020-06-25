@@ -20,8 +20,8 @@ Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for P
   
 If you launch PrusaSlicer with `--datadir=F:\mybundle` you can select a custom bundle profile directory. You can then create/import your custom profile and use the **File - Export - Export config** function. If you add vendor info to the beginning of this exported file (config bundle header), you'll have essentially created a Vendor bundle. But this file will have very poor structure and will be very hard to read and maintain. If it helps you during the creation of your vendor bundle, feel free to do so. But please try to clean the file and create a basic inheritance structure before you send it to us.
 
-#### Creating a profile for a vendor already present in PrusaSlicer (e.g. Creality, Lulzbot)
-Use the steps above, but rather than starting from scratch or with the Creality.ini file, download the latest vendor bundle for your vendor from the [PrusaSlicer-settings repository](https://github.com/prusa3d/PrusaSlicer-settings/tree/master/live). If you know how, submit a [pull-request](https://github.com/prusa3d/PrusaSlicer-settings/pulls) of your modified vendor bundle. Alternatively, you can create a [New Issue](https://github.com/prusa3d/PrusaSlicer-settings/issues) and upload the modified file there. We'll appreciate it if you describe the changes made.
+#### Creating a profile for a vendor already present in PrusaSlicer (e.g. Lulzbot, Bibo, Creality)
+Use the steps above, but rather than starting from scratch or with the Creality.ini file (unless it is a Creality printer), download the latest vendor bundle for your vendor from the [PrusaSlicer-settings repository](https://github.com/prusa3d/PrusaSlicer-settings/tree/master/live). If you know how, submit a [pull-request](https://github.com/prusa3d/PrusaSlicer-settings/pulls) of your modified vendor bundle. Alternatively, you can create a [New Issue](https://github.com/prusa3d/PrusaSlicer-settings/issues) and upload the modified file there. We'll appreciate it if you describe the changes made.
 
 ### Header fields
 This is an example header section:
