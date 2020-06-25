@@ -5,7 +5,7 @@ Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for P
 #### Creating a profile for a vendor not currently present in PrusaSlicer
 1. Create a profile for at least one printer from a specific vendor (3rd party, not Original Prusa) in PrusaSlicer
 2. Create at least one Print and one Filament profile for that printer
-3. Download and open the example [Creality.ini](https://github.com/prusa3d/PrusaSlicer-settings/blob/master/live/Creality/0.0.2.ini) vendor bundle
+3. Download and open the example **[Creality.ini](https://github.com/prusa3d/PrusaSlicer-settings/blob/master/live/Creality/0.0.2.ini)** vendor bundle
 4. Read through this article to get a basic understanding of how vendor bundles work
 5. Go through the Creality.ini file to get a better understanding of how vendor bundles work in practice
 6. Save the Creality.ini file under a different name (E.g. YourVendorName.ini)
@@ -14,9 +14,9 @@ Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for P
 8. Open PrusaSlicer and the edited INI file side-by-side
 9. Create a profile structure as clean as possible (e.g. use inheritance, which is explained in this article)
 10. Save the INI file and copy it to AppData/PrusaSlicer/vendor directory
-11. Re-launch PrusaSlicer and verify that the config bundle is loaded correctly
-12. Create a [New Issue](https://github.com/prusa3d/PrusaSlicer-settings/issues) in our PrusaSlicer-settings project on GitHub, describe your config bundle and upload the INI file
-     * If you know how to create a Pull request, that's also an option (a better one)
+11. Re-launch PrusaSlicer and **verify that the config bundle is loaded correctly** (thank you!)
+12. Create a **[New Issue](https://github.com/prusa3d/PrusaSlicer-settings/issues)** in our PrusaSlicer-settings project on GitHub, describe your config bundle and upload the INI file
+     * If you know how to create a **[Pull request](https://github.com/prusa3d/PrusaSlicer-settings/pulls)**, that's also an even option
   
 If you launch PrusaSlicer with `--datadir=F:\mybundle` you can select a custom bundle profile directory. You can then create/import your custom profile and use the **File - Export - Export config** function. If you add vendor info to the beginning of this exported file (config bundle header), you'll have essentially created a Vendor bundle. But this file will have very poor structure and will be very hard to read and maintain. If it helps you during the creation of your vendor bundle, feel free to do so. But please try to clean the file and create a basic inheritance structure before you send it to us.
 
