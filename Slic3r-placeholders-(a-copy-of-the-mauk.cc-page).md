@@ -67,6 +67,27 @@ temperature
  `M109 S[temperature_0]`
  `M109 S[temperature_[previous_extruder]]`
 
+
+## **Additional placeholders in the output file template**
+
+print_time
+
+normal_print_time
+
+silent_print_time
+
+used_filament
+
+extruded_volume
+
+total_cost
+
+total_weight
+
+total_wipe_tower_cost
+
+total_wipe_tower_filament
+
 ## **Less usefull place holders**
 
 avoid_crossing_perimeters
