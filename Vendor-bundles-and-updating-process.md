@@ -10,7 +10,7 @@ Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for P
 5. Go through the Creality.ini file to get a better understanding of how vendor bundles work in practice
 6. Save the Creality.ini file under a different name (E.g. YourVendorName.ini)
 7. Edit the vendor info - fill in the correct vendor name and other required information
-    * Ideally also create a bed model and bed texture for each printer
+    * Ideally also create a bed [model](https://help.prusa3d.com/en/article/custom-bed-models_158431) and bed [texture](https://help.prusa3d.com/en/article/custom-svg-and-png-bed-textures_124612) for each printer
 8. Open PrusaSlicer and the edited INI file side-by-side
 9. Create a profile structure as clean as possible (e.g. use inheritance, which is explained in this article)
 10. Save the INI file and copy it to AppData/PrusaSlicer/vendor directory
