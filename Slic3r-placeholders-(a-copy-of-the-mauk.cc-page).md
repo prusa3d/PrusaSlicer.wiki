@@ -9,7 +9,7 @@ You can use multiple placeholders at a time:
 note that the values from the Slic3r GUI are used and not values your firmware will expect.
 
 
-## **Usefull place holders**
+## **Useful place holders**
 
 bed_temperature
 
@@ -40,12 +40,17 @@ note: It will always take the value of the filament loaded in extruder_0
 
 layer_num
 
-` M117 printing layer [layer_num]`
+`M117 printing layer [layer_num]`
 
 
 layer_z
 
 `M117 printing layer [layer_num] at [layer_z]mm`
+
+
+total_layer_count
+
+`M117 printing layer {layer_num+1}/[total_layer_count]`
 
 
 next_extruder
