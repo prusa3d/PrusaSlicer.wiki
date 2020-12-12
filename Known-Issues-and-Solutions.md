@@ -30,6 +30,17 @@ Enable legacy mode for scrolling. For this you need to open a terminal and enter
 
 `gsettings set com.canonical.desktop.interface scrollbar-mode normal`
 
+# Ubuntu 20.04
+## PrusaSlicer takes half a minute to start up
+#### Symptom
+PrusaSlicer takes half a minute to start up when you use GTK2 build (the build which doesn't contain the string GTK3 in the filename).
+#### 1. Solution (workaround)
+You can use the GTK3 build of PrusaSlicer if it is available. We start producing these builds since PrusaSlicer 2.3.0-alpha1. GTK3 build you can recognize by the string GTK3 in the filename.
+#### 2. Solution (workaround)
+If for some reasons you don't want to use GTK3 build instead of GTK2 build, then based on the following discussion https://itsfoss.community/t/solved-apps-opening-too-slow-in-ubuntu-20-04/4578, you need to do the following steps:
+1. Install package appmenu-gtk2-module. Use `sudo apt-get install appmenu-gtk2-module`
+1. Reboots your computer.
+
 # Linux specific
 ## ibus incompatibility
 If you have issues with weird behavior of keyboard input on Linux, please make sure you are not having the [ibus](https://github.com/ibus/ibus) tool running. It is known to cause issues with wxWidgets, see the discussion at [kicad list](https://bugs.launchpad.net/kicad/+bug/1385020/comments/13) and our github issue [#1943](https://github.com/prusa3d/Slic3r/issues/1943).
