@@ -210,7 +210,7 @@ More details on Custom SVG and PNG bed textures are in the [Prusa Knowledge Base
 ### Online updating
 Note: The updating process is entirely optional.
 
-A bundle that is to be updated automatically by PrusaSlicer from the network needs a config_update_url in its [vendor] section at the top of the file.
+A bundle that is to be updated automatically by PrusaSlicer from the network needs a config_update_url in its [vendor] section at the top of the file. Please note, that PrusaSlicer does NOT allow downloading of profiles from other sites than prusa3d.com for security reasons.
 
 ```ini
 config_update_url = https://example.com/location
