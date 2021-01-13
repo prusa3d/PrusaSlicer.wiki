@@ -1,1 +1,1 @@
-choco upgrade prusaslicer --pre 
+
