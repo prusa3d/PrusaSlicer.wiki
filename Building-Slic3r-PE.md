@@ -1,4 +1,4 @@
-# Building Slic3r PE
+# Building PrusaSlicer
 
 Documents on how to build Slic3r on supported platforms are part of the source tree:
 
