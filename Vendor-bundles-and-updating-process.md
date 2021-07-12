@@ -301,3 +301,15 @@ For example: "https://example.com/location/1.4.ini" or a [real example from the 
 Bundle indices (as well as updated bundles) are stored in the cache subdirectory of the user data directory. PrusaSlicer downloads indices and update bundles (if any) into the cache in the background. On the next application startup, it consults the cache and if updated bundles were previously downloaded, it offers to apply them.
 
 For the initial bootstrapping, PrusaSlicer uses indices and bundles that come along with its installation.
+
+#### Custom vendor configuration resources
+
+Since PrusaSlicer 2.3.0-alpha4, the vendor configuration resources (print bed model, texture, thumbnail) are searched for and loaded from user's "vendor" directory before the installation "resources" directory. This allows one to customize the print bed image without having to overwrite the application global resources. Because the Wizard already reads the vendor config bundles from user's "vendor" directory, it also allows one to install new 3rd party vendor configuration just by copying his config bundle, printer thumbnail image and print bed models to user's "vendor" directory. 
+
+Example:
+```
+<data_dir>\vendor\DemoVendor.ini
+<data_dir>\vendor\DemoVendor\DemoPrinter_texture.svg
+<data_dir>\vendor\DemoVendor\DemoPrinter_bed.stl
+<data_dir>\vendor\DemoVendor\DEMOPRINTER_thumbnail.png
+```
