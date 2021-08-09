@@ -30,8 +30,8 @@ This is an example header section:
 [vendor]
 name = Prusa Research      # Name for GUI display purposes (Configuration Wizard)
 config_version = 0.1.1     # This bundle version, used for updating
-config_update_url = https://example.com/location     # Location of updates (optional), see below ...
-changelog_url = https://example.com/location/changelog
+config_update_url = https://files.prusa3d.com/location     # Location of updates (optional), see below ...
+changelog_url = https://files.prusa3d.com/location/changelog
 
 # Section for each model starts with `printer_model:` followed by the printer model ID
 [printer_model:MK3]
@@ -213,7 +213,7 @@ Note: The updating process is entirely optional.
 A bundle that is to be updated automatically by PrusaSlicer from the network needs a config_update_url in its [vendor] section at the top of the file. Please note, that PrusaSlicer does NOT allow downloading of profiles from other sites than prusa3d.com for security reasons.
 
 ```ini
-config_update_url = https://example.com/location
+config_update_url = https://files.prusa3d.com/location
 ```
 
 The config_update_url URL is used as a base for constructing URLs to get a bundle index and specific bundle versions.
@@ -292,11 +292,11 @@ This way it's possible to upload, for example, a new bundle alpha/beta version a
 
 PrusaSlicer always downloads the index first and then decides whether to download a new bundle based on the index. It will not do anything if the index cannot be obtained or is invalid.
 
-The index URL is constructed by appending "index.idx" to the config_update_url. In the above example, this would be "https://example.com/location/index.idx"
+The index URL is constructed by appending "index.idx" to the config_update_url. In the above example, this would be "https://files.prusa3d.com/location/index.idx"
 
 PrusaSlicer consults the index file and if it determines that an update is available, it will download a new bundle from an URL constructed by appending the version string and an ".ini" extension to the config_update_url.
 
-For example: "https://example.com/location/1.4.ini" or a [real example from the PrusaResearch repository](http://files.prusa3d.com/wp-content/uploads/repository/PrusaSlicer-settings-master/live/PrusaResearch/1.0.8.ini).
+For example: "https://files.prusa3d.com/location/1.4.ini" or a [real example from the PrusaResearch repository](http://files.prusa3d.com/wp-content/uploads/repository/PrusaSlicer-settings-master/live/PrusaResearch/1.0.8.ini).
 
 Bundle indices (as well as updated bundles) are stored in the cache subdirectory of the user data directory. PrusaSlicer downloads indices and update bundles (if any) into the cache in the background. On the next application startup, it consults the cache and if updated bundles were previously downloaded, it offers to apply them.
 
