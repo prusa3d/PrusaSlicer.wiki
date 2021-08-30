@@ -9,5 +9,3 @@ FlatPack build of PrusaSlicer [is available at FlatHub](https://flathub.org/apps
 Snap build of PrusaSlicer [is available at snapcraft.io](https://snapcraft.io/prusa-slicer). [Snap build](https://github.com/ivocavalcante/PrusaSlicer-snap) is maintained by @ivocavalcante, thanks a lot.
 
 FlatPack and Snap builds may be best discussed at [github issue #1124](https://github.com/prusa3d/PrusaSlicer/issues/1124).
-
-There is also an [Arch Linux package](https://archlinux.org/packages/community/x86_64/prusa-slicer/) available. 
