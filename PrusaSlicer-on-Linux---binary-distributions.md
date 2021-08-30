@@ -9,3 +9,5 @@ FlatPak build of PrusaSlicer [is available at FlatHub](https://flathub.org/apps/
 Snap build of PrusaSlicer [is available at snapcraft.io](https://snapcraft.io/prusa-slicer). [Snap build](https://github.com/ivocavalcante/PrusaSlicer-snap) is maintained by @ivocavalcante, thanks a lot.
 
 FlatPak and Snap builds may be best discussed at [github issue #1124](https://github.com/prusa3d/PrusaSlicer/issues/1124).
+
+Raspberry PI 4 and ChromeOS on ARM users may find these [Linux builds](https://github.com/davidk/PrusaSlicer-ARM.AppImage/releases/tag/version_2.3.3) by @davidk useful.
