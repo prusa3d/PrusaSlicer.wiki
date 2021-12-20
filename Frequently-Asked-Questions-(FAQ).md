@@ -10,6 +10,12 @@ The [GRBL](https://github.com/gnea/grbl) project overloaded the term of "jerk" t
 ### Strange pattern on a flat surface
 A perfectly flat surface may not stay perfectly flat after being rotated in a 3D modelling software. If the slicer happens to slice across such a no more perfectly flat surface, weird one layer thick islands may show up. See [#1448](https://github.com/prusa3d/PrusaSlicer/issues/1448) and [#2434](https://github.com/prusa3d/Slic3r/issues/2434) for further details.
 
+### What is the difference in prusa-slicer.exe and prusa-slicer-console.exe?
+The two binaries wrap PrusaSlicer.dll, they do exactly the same thing with the only difference, that prusa-slicer-console.exe opens a console window where one may watch for the logging output, while the other does not open a console window.
+
+### Why there is no prusa-slicer-console on Linux or OSX?
+There is no need for it, as prusa-slicer writes into console on Linux and OSX by default.
+
 ### PrusaSlicer won't start on Ubuntu
 This may be due to missing package `overlay-scrollbar-gtk2`, install it using the following command:
 
