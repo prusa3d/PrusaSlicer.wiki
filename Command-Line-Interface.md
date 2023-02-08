@@ -6,3 +6,5 @@ The command line interface is the [same as in upstream Slic3r](https://manual.sl
 - we don't support `--cut-grid` , `--cut-x` , `--cut-y` , `--autosave`
 
 As may be expected, PrusaSlicer loads the profiles from an AMF or 3MF file when slicing from the command line, and the individual slicing parameters specified on command line overwrite those imported from the AMF or 3MF file.
+
+**Note:** Windows users have to use `prusa-slicer-console.exe`
