@@ -309,6 +309,7 @@ Since PrusaSlicer 2.3.0-alpha4, the vendor configuration resources (print bed mo
 Example:
 ```
 <data_dir>\vendor\DemoVendor.ini
+<data_dir>\vendor\DemoVendor.idx
 <data_dir>\vendor\DemoVendor\DemoPrinter_texture.svg
 <data_dir>\vendor\DemoVendor\DemoPrinter_bed.stl
 <data_dir>\vendor\DemoVendor\DEMOPRINTER_thumbnail.png
