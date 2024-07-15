@@ -305,7 +305,7 @@ For the initial bootstrapping, PrusaSlicer uses indices and bundles that come al
 
 #### Custom vendor configuration resources
 
-Note: Duplicities in profile names (vendors, printers etc.) might cause PrusaSlicer to break. Backup your user profiles before adding new custom vendor.
+Note: Duplicities in profile names (vendors, printers etc.) might cause errors in PrusaSlicer. Backup your user profiles before adding new custom vendor.
 
 Since PrusaSlicer 2.3.0-alpha4, the vendor configuration resources (print bed model, texture, thumbnail) are searched for and loaded from user's "vendor" directory before the installation "resources" directory. This allows one to customize the print bed image without having to overwrite the application global resources. Because the Wizard already reads the vendor config bundles from user's "vendor" directory, it also allows one to install new 3rd party vendor configuration just by copying his config bundle, printer thumbnail image and print bed models to user's "vendor" directory. 
 
