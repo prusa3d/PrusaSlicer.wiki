@@ -32,6 +32,7 @@ name = Prusa Research      # Name for GUI display purposes (Configuration Wizard
 config_version = 0.1.1     # This bundle version, used for updating
 config_update_url = https://files.prusa3d.com/location     # Location of updates (optional), see below ...
 changelog_url = https://files.prusa3d.com/location/changelog
+repo_id = prusa-fff
 
 # Section for each model starts with `printer_model:` followed by the printer model ID
 [printer_model:MK3]
@@ -314,3 +315,8 @@ Example:
 <data_dir>\vendor\DemoVendor\DemoPrinter_bed.stl
 <data_dir>\vendor\DemoVendor\DEMOPRINTER_thumbnail.png
 ```
+Since PrusaSlicer 2.8.0, the Configuration Sources were added. Information above are still valid with following extensions. Every vendor needs to belong to a source. In [Vendor] section there has to be an item repo_id = value. This value is evaluated against a list of sources downloaded from server, so the value must not be made up. Use **non-prusa-fff**, than your profiles will appear under Other Vendors in Config Wizard.
+```
+repo_id = non-prusa-fff
+```
+
