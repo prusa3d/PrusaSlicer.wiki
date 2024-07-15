@@ -305,6 +305,8 @@ For the initial bootstrapping, PrusaSlicer uses indices and bundles that come al
 
 #### Custom vendor configuration resources
 
+Note: Duplicities in profile names (vendors, printers etc.) might cause PrusaSlicer to break. Backup your user profiles before adding new custom vendor.
+
 Since PrusaSlicer 2.3.0-alpha4, the vendor configuration resources (print bed model, texture, thumbnail) are searched for and loaded from user's "vendor" directory before the installation "resources" directory. This allows one to customize the print bed image without having to overwrite the application global resources. Because the Wizard already reads the vendor config bundles from user's "vendor" directory, it also allows one to install new 3rd party vendor configuration just by copying his config bundle, printer thumbnail image and print bed models to user's "vendor" directory. 
 
 Example:
@@ -319,4 +321,27 @@ Since PrusaSlicer 2.8.0, the Configuration Sources were added. Information above
 ```
 repo_id = non-prusa-fff
 ```
+#### Custom offline source zip file
 
+Since PrusaSlicer 2.8.0, the Configuration Sources were added. There are online and offline source. Primary function of offline sources is to get updates to offline workstations using PrusaSlicer. However it is possible to load a custom source, which offers easier management of custom vendor bundles. The offline source has to be a zip file with exact structure. Each vendor has its own subfolder. All ini files are named by its version, idx file is named index.idx and all resources are present.
+```
+<demo-source.zip>\DemoVendor\index.idx
+<demo-source.zip>\DemoVendor\1.0.0.ini
+<demo-source.zip>\DemoVendor\1.0.1.ini
+<demo-source.zip>\DemoVendor\DemoPrinter_texture.svg
+<demo-source.zip>\DemoVendor\DemoPrinter_bed.stl
+<demo-source.zip>\DemoVendor\DEMOPRINTER_thumbnail.png
+```
+In the main folder are 2 files.
+```
+<demo-source.zip>\manifest.json
+<demo-source.zip>\vendor_indicies.zip
+```
+Manifest should have these items. Id of the source needs to be matching with the repo_id of the vendors.
+```
+{"name": "Demo Source", "description": "Demo custom source", "id": "demo-source", "visibility": "", "url": "", "index_url": ""}
+```
+And vendor_indicies.zip needs to contain index file of every vendor of the source. Named as vendor-name.idx
+```
+<demo-source.zip>\vendor_indicies.zip\DemoVendor.idx
+```
