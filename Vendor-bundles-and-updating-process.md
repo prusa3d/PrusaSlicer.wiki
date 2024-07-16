@@ -323,6 +323,8 @@ repo_id = non-prusa-fff
 ```
 #### Custom local source zip file
 
+Note: Any two sources must not contain vendor of same name or content.
+
 Since PrusaSlicer 2.8.0, the Configuration Sources were added. There are online and local source. Primary function of local sources is to get updates to offline workstations using PrusaSlicer. However it is possible to load a custom source, which offers easier management of custom vendor bundles. The local source has to be a zip file with exact structure. Each vendor has its own subfolder. All ini files are named by its version, idx file is named index.idx and all resources are present.
 ```
 <demo-source.zip>\DemoVendor\index.idx
