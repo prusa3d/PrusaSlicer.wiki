@@ -15,13 +15,13 @@ Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for P
 9. Create a profile structure as clean as possible (e.g. use inheritance, which is explained in this article)
 10. Save the INI file and copy it to AppData/PrusaSlicer/vendor directory
 11. Re-launch PrusaSlicer and **verify that the config bundle is loaded correctly** (thank you!)
-12. Create a **[New Issue](https://github.com/prusa3d/PrusaSlicer-settings/issues)** in our PrusaSlicer-settings project on GitHub, describe your config bundle and upload the INI file
-     * If you know how to create a **[Pull request](https://github.com/prusa3d/PrusaSlicer-settings/pulls)**, that's also an even option
+12. Create a **[New Issue](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/issues)** in our PrusaSlicer-settings project on GitHub, describe your config bundle and upload the INI file
+     * If you know how to create a **[Pull request](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/pulls)**, that's also an even option
   
 If you launch PrusaSlicer with `--datadir="F:\mybundle"` you can select a custom bundle profile directory. You can then create/import your custom profile and use the **File - Export - Export config** function. If you add vendor info to the beginning of this exported file (config bundle header), you'll have essentially created a Vendor bundle. But this file will have very poor structure and will be very hard to read and maintain. If it helps you during the creation of your vendor bundle, feel free to do so. But please try to clean the file and create a basic inheritance structure before you send it to us.
 
 #### Creating a profile for a vendor already present in PrusaSlicer (e.g. Lulzbot, Bibo, Creality)
-Use the steps above, but rather than starting from scratch or with the Creality.ini file (unless it is a Creality printer), download the latest vendor bundle for your vendor from the [PrusaSlicer-settings repository](https://github.com/prusa3d/PrusaSlicer-settings/tree/master/live). If you know how, submit a [pull-request](https://github.com/prusa3d/PrusaSlicer-settings/pulls) of your modified vendor bundle. Alternatively, you can create a [New Issue](https://github.com/prusa3d/PrusaSlicer-settings/issues) and upload the modified file there. We'll appreciate it if you describe the changes made.
+Use the steps above, but rather than starting from scratch or with the Creality.ini file (unless it is a Creality printer), download the latest vendor bundle for your vendor from the [PrusaSlicer-settings repository](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff). If you know how, submit a [pull-request](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/pulls) of your modified vendor bundle. Alternatively, you can create a [New Issue](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/issues) and upload the modified file there. We'll appreciate it if you describe the changes made.
 
 ### Header fields
 This is an example header section:
