@@ -2,7 +2,22 @@ Vendor bundles are a collection of system presets in a single file, optionally w
 Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for Prusa printers.
 
 ### How to create a vendor bundle?
+
+You will need to create at least two files, but ideally, five files:
+
+Required Files:
+   * **YourFileName.ini**    This is the main file containing printer, filament, and print profiles. It's the file you'll spend the most time creating.
+   * **YourFileName.idx**    This short file will define which versions of your .ini file will work with which versions of PrusaSlicer. The YourFileName needs to be the same as with the .ini file.
+   
+Recommended Files:
+   * **YourThumbnailFile.png**    This file is a thumbnail picture that will be shown during the Add/Remove Printers dialog. It should be no larger than 180 x 256 px.
+   * **YourBuildPlate.stl**    This file is the shape that will be shown in the Slicer's Plater view. If you don't include this file, a default rectangluar build plate will be shown.
+   * **YourTexture.svg** or **YourTexture.png**   This file will be shown on the build surface of the buildplate in the PrusaSlicer's Plater view. If you don't include this file, a simple grid will be shown.
+   
 #### Creating a profile for a vendor not currently present in PrusaSlicer
+
+
+
 1. Create a profile for at least one printer from a specific vendor (3rd party, not Original Prusa) in PrusaSlicer
 2. Create at least one Print and one Filament profile for that printer
 3. Download and open the example **[Creality.ini](https://github.com/prusa3d/PrusaSlicer-settings/blob/master/live/Creality/0.0.2.ini)** vendor bundle
@@ -10,13 +25,18 @@ Each vendor has its own bundle, e.g. PrusaResearch.ini stores all profiles for P
 5. Go through the Creality.ini file to get a better understanding of how vendor bundles work in practice
 6. Save the Creality.ini file under a different name (E.g. YourVendorName.ini)
 7. Edit the vendor info - fill in the correct vendor name and other required information
-    * Ideally also create a bed [model](https://help.prusa3d.com/en/article/custom-bed-models_158431) and bed [texture](https://help.prusa3d.com/en/article/custom-svg-and-png-bed-textures_124612) for each printer
+    * Ideally also create a bed [model](https://help.prusa3d.com/en/article/custom-bed-models_158431), bed [texture](https://help.prusa3d.com/en/article/custom-svg-and-png-bed-textures_124612), and thumbnail for each printer
 8. Open PrusaSlicer and the edited INI file side-by-side
 9. Create a profile structure as clean as possible (e.g. use inheritance, which is explained in this article)
-10. Save the INI file and copy it to AppData/PrusaSlicer/vendor directory
-11. Re-launch PrusaSlicer and **verify that the config bundle is loaded correctly** (thank you!)
-12. Create a **[New Issue](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/issues)** in our PrusaSlicer-settings project on GitHub, describe your config bundle and upload the INI file
+10. Save the INI file and copy it to AppData/PrusaSlicer/vendor directory.
+11. If you created thumbnail.png, buildplate.stl, and/or texture.svg files, they need to be copied to a new directory AppData/PrusaSlicer/vendor/YourFileName  (same prefix as your .ini and .idx files). 
+12. Re-launch PrusaSlicer and **verify that the config bundle is loaded correctly** (thank you!)
+    * When Prusa Slicer starts, it will read your .ini file and any errors will be listed in a pop-up window. These will need to be corrected.
+    * When the errors are cleared up, you can install the printer(s) in your bundle by selecting Add/Remove Printers in the drop-down on the Printers tab in the slicer. The name you set in the vendor section of your .ini file will be in the list of vendors in the "Other FFF" section of the Configuration Wizard. When you check the box and go to the next page, your printer (and variants) will show up and be selectable. 
+    * After completing the Configuration Wizard, your printer(s) will be in the system presets section of the PrisaSlicer, print profiles you linked to the printer will be in drop down (when the printer is selected), and filament profiles you linked to the printer will be in the filament dropdown (also when the printer is selected). 
+13. Create a **[New Issue](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/issues)** in our PrusaSlicer-settings project on GitHub, describe your config bundle and upload the files (use zip archive)
      * If you know how to create a **[Pull request](https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff/pulls)**, that's also an even option
+ 
   
 If you launch PrusaSlicer with `--datadir="F:\mybundle"` you can select a custom bundle profile directory. You can then create/import your custom profile and use the **File - Export - Export config** function. If you add vendor info to the beginning of this exported file (config bundle header), you'll have essentially created a Vendor bundle. But this file will have very poor structure and will be very hard to read and maintain. If it helps you during the creation of your vendor bundle, feel free to do so. But please try to clean the file and create a basic inheritance structure before you send it to us.
 
